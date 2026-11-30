@@ -3,12 +3,20 @@ on:
   push:
     branches: [diagnose-finminlove-publishing]
     paths: [.github/workflows/check-finminlove-access.yml]
-permissions: {}
+permissions:
+  contents: read
 jobs:
   check-access:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 8
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
       - name: Check the existing publishing credential with Meta
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -63,42 +71,49 @@ jobs:
           if not matches or not quotas:
               sys.exit("Read-only publishing access checks did not pass.")
 
-          import urllib.parse
-          details = read("debug_token?" + urllib.parse.urlencode({"input_token": token}), "Token metadata lookup")
-          if details and details.get("data"):
-              info = details["data"]
-              print("Token type:", info.get("type"), "correct app:", str(info.get("app_id")) == "996603459676996",
-                    "expires at:", info.get("expires_at"))
-          pages = read("me/accounts?fields=instagram_business_account,tasks", "Linked Page lookup")
-          if pages is not None:
-              matching = [p for p in pages.get("data", []) if p.get("instagram_business_account", {}).get("id") == expected_id]
-              print("Linked Page visible:", bool(matching))
-              if matching:
-                  print("Page content task:", "CREATE_CONTENT" in matching[0].get("tasks", []))
 
-          draft = urllib.request.Request(
-              "https://graph.facebook.com/v21.0/" + account + "/media",
-              headers={"Authorization": "Bearer " + token},
-              data=urllib.parse.urlencode({
-                  "image_url": "https://github.com/unfilterzin/daily-finance-reels/releases/download/post-9/carousel_02_slide_1.jpg",
-                  "is_carousel_item": "true",
-              }).encode(),
-          )
-          try:
-              with client.open(draft, timeout=40) as response:
-                  container = json.load(response)["id"]
-          except urllib.error.HTTPError as exc:
-              error = json.load(exc).get("error", {})
-              sys.exit(f"Unpublished media creation: HTTP {exc.code}, Meta code {error.get('code')}, subcode {error.get('error_subcode')}, trace {error.get('fbtrace_id')}")
-          import time
-          for _ in range(12):
-              report = read(container + "?fields=status_code", "Draft status")
-              status = (report or {}).get("status_code")
-              if status == "FINISHED":
-                  print("Meta created and processed the unpublished carousel item.")
-                  break
-              if status != "IN_PROGRESS":
-                  sys.exit("Draft processing stopped: " + str(status))
-              time.sleep(4)
-          else:
-              sys.exit("Draft processing did not finish in time.")
+          import requests
+          from unittest.mock import patch
+          import insta_reel_automator as publisher
+
+          # Use the deployed preparation code and stop before sending the final publish request.
+          class ReadyForPublication(Exception):
+              pass
+
+          send = requests.sessions.Session.send
+          def stage_only(session, prepared, **kwargs):
+              from urllib.parse import urlsplit
+              url = urlsplit(prepared.url)
+              if url.scheme != "https" or url.hostname != "graph.facebook.com":
+                  raise RuntimeError("Unexpected request destination")
+              if prepared.method == "POST":
+                  if url.path == f"/v21.0/{account}/media_publish":
+                      raise ReadyForPublication
+                  if url.path != f"/v21.0/{account}/media":
+                      raise RuntimeError("Unexpected write operation")
+              return send(session, prepared, **kwargs)
+
+          assets = "https://github.com/unfilterzin/daily-finance-reels/releases/download"
+          slides = [f"{assets}/post-9/carousel_02_slide_{i}.jpg" for i in range(1, 8)]
+          video = f"{assets}/post-8/reel_02_age_10-15.mp4"
+          topics = json.loads(publisher.TOPICS_FILE.read_text())
+          caption = publisher.build_caption(next(t for t in topics if t["id"] == 2))
+          errors = []
+          with patch.object(requests.sessions.Session, "send", stage_only):
+              for kind, fn, media in [
+                  ("carousel", publisher.publish_carousel_to_instagram, slides),
+                  ("reel", publisher.publish_reel_to_instagram, video),
+              ]:
+                  try:
+                      fn(media, caption)
+                  except ReadyForPublication:
+                      print(kind, "prepared successfully; final publication was not sent")
+                  except requests.HTTPError as exc:
+                      err = exc.response.json().get("error", {})
+                      errors.append(f"{kind}: HTTP {exc.response.status_code}, code {err.get('code')}, subcode {err.get('error_subcode')}")
+                  except Exception as exc:
+                      errors.append(f"{kind}: {type(exc).__name__}")
+                  else:
+                      errors.append(f"{kind}: did not reach the expected publish boundary")
+          if errors:
+              sys.exit("\n".join(errors))
