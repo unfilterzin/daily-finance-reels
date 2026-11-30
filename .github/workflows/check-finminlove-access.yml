@@ -1,71 +1,64 @@
-name: Check FinMinLove publishing access
+name: Verify FinMinLove lesson templates
 on:
   push:
     branches: [diagnose-finminlove-publishing]
     paths: [.github/workflows/check-finminlove-access.yml]
-permissions: {}
+permissions:
+  contents: read
 jobs:
-  check-access:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 12
     steps:
-      - name: Check the existing publishing credential with Meta
-        env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        shell: python
+      - uses: actions/checkout@v4
+        with:
+          ref: bdd3b05a6334b7c380f7760cff25f4a6411fa16a
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install -q -r requirements.txt
+      - name: Verify both formats for all 28 lessons and encode the next Reel
         run: |
+          python - <<'PY'
           import json
           import os
-          import sys
-          import urllib.error
-          import urllib.request
+          from pathlib import Path
+          import subprocess
 
-          expected_id = "17841430057224132"
-          account = os.environ["IG_USER_ID"]
-          token = os.environ["IG_ACCESS_TOKEN"]
-          if account != expected_id or not token:
-              sys.exit("The target ID does not match FinMinLove or the token is missing.")
+          import numpy as np
+          import insta_reel_automator as app
+          from finance_lesson_cards import FOLLOW
 
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, *args):
-                  return None
-
-          client = urllib.request.build_opener(NoRedirect())
-          def read(path, label):
-              request = urllib.request.Request("https://graph.facebook.com/v21.0/" + path,
-                                               headers={"Authorization": "Bearer " + token})
-              try:
-                  with client.open(request, timeout=15) as response:
-                      return json.load(response)
-              except urllib.error.HTTPError as exc:
-                  try:
-                      error = json.load(exc).get("error", {})
-                  except (ValueError, AttributeError):
-                      error = {}
-                  print(f"{label}: HTTP {exc.code}, Meta code {error.get('code')}, subcode {error.get('error_subcode')}")
-                  return None
-
-          profile = read(account + "?fields=id,username", "Instagram account lookup")
-          matches = bool(profile and profile.get("username", "").lower() == "finminlove"
-                         and profile.get("id") == expected_id)
-          print("Verified target @finminlove:", matches)
-          permissions = read("me/permissions", "Permission lookup")
-          if permissions is not None:
-              grants = {p.get("permission"): p.get("status") for p in permissions.get("data", [])}
-              for name in ("instagram_basic", "instagram_content_publish", "pages_read_engagement"):
-                  print(name, grants.get(name, "not listed"))
-          quota = read(account + "/content_publishing_limit?fields=quota_usage,config", "Publishing limit lookup")
-          quotas = quota.get("data", []) if quota else []
-          if quotas:
-              print("Publishing limit readable; usage:", quotas[0].get("quota_usage"),
-                    "limit:", quotas[0].get("config", {}).get("quota_total"))
-          if not matches or not quotas:
-              sys.exit("Read-only publishing access checks did not pass.")
-
-          post = read("18188529970430407?fields=id,username,media_product_type,caption,permalink,timestamp", "Posted Reel")
-          if not post or post.get("username", "").lower() != "finminlove" or post.get("id") != "18188529970430407":
-              sys.exit("Could not verify the posted Reel on the intended account.")
-          print("Live Reel:", post.get("permalink"), post.get("timestamp"), post.get("media_product_type"))
-          print("Topic title in live caption:", "Needs vs. Wants at the Toy Store" in post.get("caption", ""))
-          print("Live hashtag count:", sum(word.startswith("#") for word in post.get("caption", "").split()))
+          topics = json.loads(app.TOPICS_FILE.read_text())
+          assert len(topics) == 28
+          for topic in topics:
+              plan = app.slide_plan(topic)
+              assert [s[0] for s in plan] == ["Cover","Question","Step 1","Step 2","Step 3","Recap","Your turn"]
+              assert all(slide[3].strip() for slide in plan)
+              cap = app.build_caption(topic)
+              assert FOLLOW in cap and cap.count("✨") == 3
+              assert len(set(w.lower() for w in cap.split() if w.startswith("#"))) == 5
+              style = "watercolor" if topic["id"] % 2 else "popart"
+              for idx, slide in enumerate(plan):
+                  for carousel, shape in [(True, (1080,1350)), (False, (1080,1920))]:
+                      assert app.make_slide_image(topic, style, idx, slide, carousel).size == shape
+          topic = topics[2]
+          images = app.build_carousel_images(topic, "watercolor")
+          assert len(images) == 7
+          output = app.build_reel_video(topic, "watercolor")
+          probe = json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-of","json",str(output)]))
+          streams = probe["streams"]
+          video = next(x for x in streams if x["codec_type"] == "video")
+          assert (video["width"], video["height"], video["codec_name"]) == (1080,1920,"h264")
+          assert abs(float(video["duration"])-42) < .05
+          assert any(x["codec_type"]=="audio" and x["codec_name"]=="aac" for x in streams)
+          raw = subprocess.check_output(["ffmpeg","-v","error","-i",str(output),"-f","f32le","-ac","1","-ar","8000","-"])
+          audio = np.frombuffer(raw, dtype="float32")
+          for i in range(7):
+              clip = audio[i*48000:(i+1)*48000]
+              assert np.sqrt(np.mean(clip**2)) > 0.003, f"Silent slide {i+1}"
+          print("Verified 28 lesson plans, both layouts, five hashtags, seven JPGs and a 42-second narrated Reel.")
+          PY
