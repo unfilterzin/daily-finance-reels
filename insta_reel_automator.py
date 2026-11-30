@@ -121,6 +121,28 @@ def draw_wrapped(draw, text, x, y, max_width, font, color, gap=12):
 def draw_diagram(draw, topic_id, ideas, active, top, ink, colors):
     centers = (207, 540, 873)
     baseline = top + 210
+    if topic_id == 2:
+        # Compare the same pair of objects throughout the lesson.
+        for i, (cx, label) in enumerate(((316, "School shoes"), (764, "New game"))):
+            stroke = 9 if active == i else 3
+            draw.rounded_rectangle((cx-181, top+10, cx+181, baseline+65), 34,
+                                   fill=colors[i], outline=ink, width=stroke)
+            y = top + 72
+            if i == 0:
+                draw.polygon([(cx-93,y+44),(cx-78,y-15),(cx-35,y+6),(cx-9,y-6),
+                              (cx+24,y+26),(cx+87,y+38),(cx+98,y+61),(cx-95,y+61)],
+                             fill="#fffdf8", outline=ink, width=4)
+                draw.line((cx-94,y+56,cx+94,y+56), fill=ink, width=5)
+                for dx in (0,15,30):
+                    draw.line((cx-25+dx,y+9+dx//2,cx-11+dx,y+2+dx//2),fill=ink,width=4)
+            else:
+                draw.rounded_rectangle((cx-97,y-4,cx+97,y+72), 35, fill="#fffdf8", outline=ink, width=5)
+                draw.line((cx-68,y+33,cx-34,y+33), fill=ink, width=7)
+                draw.line((cx-51,y+16,cx-51,y+50), fill=ink, width=7)
+                for dx,dy in ((42,40),(61,22)):
+                    draw.ellipse((cx+dx-6,y+dy-6,cx+dx+6,y+dy+6), fill=ink)
+            draw.text((cx,baseline+17),label,anchor="mm",font=load_font(35,True),fill=ink)
+        return
     if topic_id == 7:
         start = -90
         for share, color in zip((50, 30, 20), colors):
@@ -131,11 +153,21 @@ def draw_diagram(draw, topic_id, ideas, active, top, ink, colors):
         stroke = 8 if active == i else 3
         if topic_id in (1, 23):
             draw.rounded_rectangle((cx-79, top+38, cx+79, baseline), 26, fill=color, outline=ink, width=stroke)
+            for col, stack in enumerate((2, 3, 2)):
+                for level in range(stack):
+                    x = cx-36+col*36
+                    y = baseline-26-level*18
+                    draw.ellipse((x-19,y-8,x+19,y+8), fill="#ffe399", outline=ink, width=2)
             draw.rounded_rectangle((cx-65, top+24, cx+65, top+49), 9, fill=ink)
         elif topic_id == 3:
             bar = round(170 * (100, 110, 121)[i] / 121)
             draw.rounded_rectangle((cx-70, baseline-bar, cx+70, baseline), 7, fill=color, outline=ink, width=stroke)
+            y = baseline - bar
+            draw.line((cx,y,cx,y-35-8*i),fill=ink,width=4)
+            draw.ellipse((cx-39,y-49-8*i,cx,y-29-8*i),fill="#709862",outline=ink,width=2)
+            draw.ellipse((cx,y-60-8*i,cx+40,y-36-8*i),fill="#90b978",outline=ink,width=2)
         elif topic_id == 7:
+            draw.ellipse((cx-92,baseline+30,cx-72,baseline+50),fill=color,outline=ink,width=2)
             label = f"{(50, 30, 20)[i]}% {label}"
         else:
             draw.rounded_rectangle((cx-111, top+57, cx+111, top+167), 24, fill=color, outline=ink, width=stroke)
@@ -159,7 +191,7 @@ def make_slide_image(topic, style, idx, slide, is_carousel):
     serif = Path("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf")
     title_font = ImageFont.truetype(str(serif), 64) if warm and serif.exists() else load_font(64, True)
     draw.rounded_rectangle((70, 84, 565, 158), 28, fill=colors[0])
-    draw.text((102, 101), f"AGES {topic['age_group']}    •    {kind.upper()}", font=load_font(32, True), fill=ink)
+    draw.text((102, 101), f"AGES {topic['age_group']}" if kind == "Cover" else f"AGES {topic['age_group']}    •    {kind.upper()}", font=load_font(32, True), fill=ink)
     title_end = draw_wrapped(draw, headline, 76, 209, width-152, title_font, ink)
     top = max(title_end+40, (height-1350)//2 + 490)
     _, ideas = lesson_for(topic)
