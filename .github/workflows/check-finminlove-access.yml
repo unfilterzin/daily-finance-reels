@@ -1,0 +1,64 @@
+name: Check FinMinLove publishing access
+on:
+  push:
+    branches: [diagnose-finminlove-publishing]
+    paths: [.github/workflows/check-finminlove-access.yml]
+permissions: {}
+jobs:
+  check-access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check the existing publishing credential with Meta
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        shell: python
+        run: |
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          expected_id = "17841430057224132"
+          account = os.environ["IG_USER_ID"]
+          token = os.environ["IG_ACCESS_TOKEN"]
+          if account != expected_id or not token:
+              sys.exit("The target ID does not match FinMinLove or the token is missing.")
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          client = urllib.request.build_opener(NoRedirect())
+          def read(path, label):
+              request = urllib.request.Request("https://graph.facebook.com/v21.0/" + path,
+                                               headers={"Authorization": "Bearer " + token})
+              try:
+                  with client.open(request, timeout=15) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as exc:
+                  try:
+                      error = json.load(exc).get("error", {})
+                  except (ValueError, AttributeError):
+                      error = {}
+                  print(f"{label}: HTTP {exc.code}, Meta code {error.get('code')}, subcode {error.get('error_subcode')}")
+                  return None
+
+          profile = read(account + "?fields=id,username", "Instagram account lookup")
+          matches = bool(profile and profile.get("username", "").lower() == "finminlove"
+                         and profile.get("id") == expected_id)
+          print("Verified target @finminlove:", matches)
+          permissions = read("me/permissions", "Permission lookup")
+          if permissions is not None:
+              grants = {p.get("permission"): p.get("status") for p in permissions.get("data", [])}
+              for name in ("instagram_basic", "instagram_content_publish", "pages_read_engagement"):
+                  print(name, grants.get(name, "not listed"))
+          quota = read(account + "/content_publishing_limit?fields=quota_usage,config", "Publishing limit lookup")
+          quotas = quota.get("data", []) if quota else []
+          if quotas:
+              print("Publishing limit readable; usage:", quotas[0].get("quota_usage"),
+                    "limit:", quotas[0].get("config", {}).get("quota_total"))
+          if not matches or not quotas:
+              sys.exit("Read-only publishing access checks did not pass.")
