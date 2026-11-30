@@ -74,6 +74,7 @@ jobs:
 
           import requests
           from unittest.mock import patch
+          sys.path.insert(0, os.environ["GITHUB_WORKSPACE"])
           import insta_reel_automator as publisher
 
           # Use the deployed preparation code and stop before sending the final publish request.
