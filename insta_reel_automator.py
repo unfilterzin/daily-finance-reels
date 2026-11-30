@@ -17,7 +17,7 @@ import base64
 import io
 import json
 import os
-import textwrap
+import subprocess
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -30,7 +30,9 @@ except ImportError:
 import numpy as np
 import requests
 from moviepy import AudioFileClip, ImageClip, concatenate_videoclips
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+from finance_lesson_cards import FOLLOW, lesson_for
 
 TOPICS_FILE = Path("finance_topics_10_to_80.json")
 OUTPUT_DIR = Path("generated_reels")
@@ -39,7 +41,7 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 REEL_W, REEL_H = 1080, 1920
 CAROUSEL_W, CAROUSEL_H = 1080, 1350
 FPS = 24
-MIN_SLIDE_SECONDS = 6.0
+SLIDE_SECONDS = 6.0
 VOICE_NAME = os.getenv("VOICE_NAME", "en-IN-NeerjaNeural")
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
@@ -86,63 +88,109 @@ def generate_ai_slide(prompt: str, width: int, height: int, aspect_ratio: str = 
     return img.resize((width, height), Image.Resampling.LANCZOS)
 
 
-def render_fallback_slide(
-    width: int, height: int, style: str, age_group: str, title: str,
-    step_label: str, headline: str, body_text: str, slide_idx: int, total_slides: int, is_carousel: bool,
-) -> Image.Image:
-    if style == "watercolor":
-        bg, accent, ink, muted = (253, 248, 240), (180, 105, 65), (58, 42, 32), (102, 82, 68)
-    else:
-        bg, accent, ink, muted = (254, 240, 138), (244, 114, 182), (15, 23, 42), (51, 65, 85)
+def slide_plan(topic):
+    hook, ideas = lesson_for(topic)
+    recap = "  •  ".join(label for label, _ in ideas)
+    return [
+        ("Cover", topic["title"], "", topic["title"]),
+        ("Question", hook, "", hook),
+        *((f"Step {i}", label, line, line) for i, (label, line) in enumerate(ideas, 1)),
+        ("Recap", "Remember these three", recap, "Remember: " + ", ".join(label for label, _ in ideas)),
+        ("Your turn", "Keep this lesson handy", FOLLOW,
+         "Save and share. Follow FinMinLove for money lessons from age ten to eighty."),
+    ]
 
+
+def draw_wrapped(draw, text, x, y, max_width, font, color, gap=12):
+    line = ""
+    ascent, descent = font.getmetrics()
+    for word in text.split():
+        candidate = (line + " " + word).strip()
+        if line and draw.textlength(candidate, font=font) > max_width:
+            draw.text((x, y), line, font=font, fill=color)
+            y += ascent + descent + gap
+            line = word
+        else:
+            line = candidate
+    if line:
+        draw.text((x, y), line, font=font, fill=color)
+        y += ascent + descent + gap
+    return y
+
+
+def draw_diagram(draw, topic_id, ideas, active, top, ink, colors):
+    centers = (207, 540, 873)
+    baseline = top + 210
+    if topic_id == 7:
+        start = -90
+        for share, color in zip((50, 30, 20), colors):
+            draw.pieslice((420, top - 15, 660, top + 225), start, start + share * 3.6,
+                          fill=color, outline=ink, width=3)
+            start += share * 3.6
+    for i, ((label, _), cx, color) in enumerate(zip(ideas, centers, colors)):
+        stroke = 8 if active == i else 3
+        if topic_id in (1, 23):
+            draw.rounded_rectangle((cx-79, top+38, cx+79, baseline), 26, fill=color, outline=ink, width=stroke)
+            draw.rounded_rectangle((cx-65, top+24, cx+65, top+49), 9, fill=ink)
+        elif topic_id == 3:
+            bar = round(170 * (100, 110, 121)[i] / 121)
+            draw.rounded_rectangle((cx-70, baseline-bar, cx+70, baseline), 7, fill=color, outline=ink, width=stroke)
+        elif topic_id == 7:
+            label = f"{(50, 30, 20)[i]}% {label}"
+        else:
+            draw.rounded_rectangle((cx-111, top+57, cx+111, top+167), 24, fill=color, outline=ink, width=stroke)
+            number = str(i+1)
+            draw.text((cx, top+111), number, anchor="mm", font=load_font(56, True), fill=ink)
+            if i < 2:
+                draw.line((cx+120, top+112, cx+204, top+112), fill=ink, width=4)
+                draw.polygon([(cx+205,top+112),(cx+193,top+104),(cx+193,top+120)], fill=ink)
+        draw.text((cx, baseline+44), label, anchor="mm", font=load_font(37, True), fill=ink)
+
+
+def make_slide_image(topic, style, idx, slide, is_carousel):
+    width, height = (CAROUSEL_W, CAROUSEL_H) if is_carousel else (REEL_W, REEL_H)
+    kind, headline, body, _ = slide
+    warm = style == "watercolor"
+    bg = "#fcf4df" if warm else "#ffdf61"
+    ink = "#422e24" if warm else "#16254b"
+    colors = ("#9db99d", "#efbf5b", "#df957d") if warm else ("#ff91ac", "#81c9f2", "#ffca52")
     img = Image.new("RGB", (width, height), bg)
     draw = ImageDraw.Draw(img)
-    draw.rectangle([0, 0, width, 24], fill=accent)
-    draw.rounded_rectangle([68, 320, width - 68, height - 160], radius=40, fill=(255, 255, 255), outline=accent, width=5)
-
-    font_badge = load_font(30, bold=True)
-    draw.text((80, 110), f"AGES {age_group} • {step_label.upper()}", font=font_badge, fill=accent)
-
-    font_title = load_font(44, bold=True)
-    y = 175
-    for line in textwrap.wrap(title, width=28):
-        draw.text((80, y), line, font=font_title, fill=ink)
-        y += 56
-
-    font_head = load_font(50, bold=True)
-    y_card = 390
-    for line in textwrap.wrap(headline, width=22):
-        draw.text((116, y_card), line, font=font_head, fill=ink)
-        y_card += 64
-
-    y_card += 30
-    font_body = load_font(40, bold=False)
-    for line in textwrap.wrap(body_text, width=30):
-        draw.text((116, y_card), line, font=font_body, fill=muted)
-        y_card += 56
-
-    footer = f"{slide_idx}/{total_slides} • Swipe to read →" if (is_carousel and slide_idx < total_slides) else "Money Made Simple • Ages 10–80"
-    draw.text((80, height - 95), footer, font=load_font(28, bold=True), fill=ink)
+    serif = Path("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf")
+    title_font = ImageFont.truetype(str(serif), 64) if warm and serif.exists() else load_font(64, True)
+    draw.rounded_rectangle((70, 84, 565, 158), 28, fill=colors[0])
+    draw.text((102, 101), f"AGES {topic['age_group']}    •    {kind.upper()}", font=load_font(32, True), fill=ink)
+    title_end = draw_wrapped(draw, headline, 76, 209, width-152, title_font, ink)
+    top = max(title_end+40, (height-1350)//2 + 490)
+    _, ideas = lesson_for(topic)
+    if 2 <= idx <= 5:
+        draw_diagram(draw, topic["id"], ideas, idx-2, top, ink, colors)
+    else:
+        # Keep model-rendered text out of the artwork. All copy is drawn separately.
+        prompt = (f"{STYLE_PROMPTS[style]} Illustrate this everyday lesson: {topic['title']}. "
+                  f"Moment: {kind}, {headline}. A single clear scene. Artwork only, no lettering or numbers.")
+        illustration = None
+        if GEMINI_API_KEY:
+            try:
+                illustration = generate_ai_slide(prompt, 900, 420, aspect_ratio="16:9")
+            except (requests.RequestException, ValueError, KeyError, IndexError, OSError):
+                print("Illustration unavailable; using the lesson diagram.")
+        if illustration is None:
+            draw_diagram(draw, topic["id"], ideas, None, top, ink, colors)
+        else:
+            img.paste(ImageOps.fit(illustration, (900, 300)), (90, top))
+    if kind == "Cover":
+        body = "Swipe to learn →" if is_carousel else "Let’s try it together."
+    elif kind == "Question":
+        body = "What would you do?"
+    if kind == "Recap" and topic["id"] == 3:
+        body = "Example: ₹100 → ₹110 → ₹121 at 10% per year, with interest left in the account."
+    if kind == "Recap" and topic["id"] == 7:
+        body = "For every ₹100 in this example: ₹50 for needs, ₹30 for wants, ₹20 for savings."
+    bottom = height - (125 if is_carousel else 340)
+    draw.rounded_rectangle((62, bottom-315, width-62, bottom), 34, fill="#fffdf8", outline=ink, width=3)
+    draw_wrapped(draw, body, 104, bottom-266, width-208, load_font(44), ink)
     return img
-
-
-def make_slide_image(
-    width: int, height: int, style: str, age_group: str, title: str,
-    step_label: str, headline: str, body_text: str, slide_idx: int, total_slides: int, is_carousel: bool,
-) -> Image.Image:
-    aspect = "4:5" if is_carousel else "9:16"
-    prompt = (
-        f"{STYLE_PROMPTS[style]} "
-        f"Topic: '{title}' (for Ages {age_group}, explained simply for a 10-year-old). "
-        f"Slide {slide_idx} of {total_slides} ({step_label}). "
-        f"Display clear readable title '{headline}' and short text '{body_text}'."
-    )
-    ai_img = generate_ai_slide(prompt, width, height, aspect_ratio=aspect)
-    if ai_img is not None:
-        return ai_img
-    return render_fallback_slide(
-        width, height, style, age_group, title, step_label, headline, body_text, slide_idx, total_slides, is_carousel
-    )
 
 
 async def _synthesize_tts(text: str, out_mp3: Path) -> None:
@@ -158,25 +206,25 @@ def generate_audio_segment(text: str, out_mp3: Path) -> AudioFileClip:
 
 def build_reel_video(topic: dict, style: str) -> Path:
     topic_id, age_group, title = topic["id"], topic["age_group"], topic["title"]
-    segments = [
-        ("Start", "Quick Question", topic["hook"]),
-        ("Tip 1", "First Big Idea", topic["points"][0]),
-        ("Tip 2", "Second Big Idea", topic["points"][1]),
-        ("Tip 3", "Third Big Idea", topic["points"][2]),
-        ("Save!", "You Got This!", topic["cta"]),
-    ]
+    segments = slide_plan(topic)
 
     clips, audio_clips, temp_files = [], [], []
-    total = len(segments)
-    for idx, (step_label, headline, narration) in enumerate(segments, start=1):
+    for idx, slide in enumerate(segments):
         mp3_path = OUTPUT_DIR / f"_tmp_{topic_id}_{idx}.mp3"
         temp_files.append(mp3_path)
-        audio_clip = generate_audio_segment(narration, mp3_path)
+        audio_clip = generate_audio_segment(slide[3], mp3_path)
+        if audio_clip.duration > SLIDE_SECONDS - 0.2:
+            # Fit the whole spoken line, preserving pitch and its final word.
+            fitted = mp3_path.with_suffix(".wav")
+            temp_files.append(fitted)
+            speed = audio_clip.duration / (SLIDE_SECONDS - 0.3)
+            audio_clip.close()
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3_path),
+                            "-af", f"atempo={speed:.6f}", str(fitted)], check=True)
+            audio_clip = AudioFileClip(str(fitted))
         audio_clips.append(audio_clip)
-        duration = max(MIN_SLIDE_SECONDS, audio_clip.duration + 2.0)
-
-        img = make_slide_image(REEL_W, REEL_H, style, age_group, title, step_label, headline, narration, idx, total, is_carousel=False)
-        clips.append(ImageClip(np.array(img)).with_duration(duration).with_audio(audio_clip))
+        img = make_slide_image(topic, style, idx, slide, is_carousel=False)
+        clips.append(ImageClip(np.array(img)).with_duration(SLIDE_SECONDS).with_audio(audio_clip))
 
     final_video = concatenate_videoclips(clips, method="compose")
     out_mp4 = OUTPUT_DIR / f"reel_{topic_id:02d}_age_{age_group}.mp4"
@@ -193,20 +241,9 @@ def build_reel_video(topic: dict, style: str) -> Path:
 
 def build_carousel_images(topic: dict, style: str) -> list[Path]:
     topic_id, age_group, title = topic["id"], topic["age_group"], topic["title"]
-    slides_spec = [
-        ("Cover", title, topic["hook"]),
-        ("Step 1", "First Big Idea", topic["points"][0]),
-        ("Step 2", "Second Big Idea", topic["points"][1]),
-        ("Step 3", "Third Big Idea", topic["points"][2]),
-        ("Why It Matters", "Think About It!", f"Even at age {age_group}, small daily habits turn tiny coins into big freedom."),
-        ("Recap", "Remember This", f"{title}: Keep it simple, stay steady, and start today."),
-        ("Your Turn!", "Save & Share", topic["cta"]),
-    ]
-
     out_paths = []
-    total = len(slides_spec)
-    for idx, (step_label, headline, body_text) in enumerate(slides_spec, start=1):
-        img = make_slide_image(CAROUSEL_W, CAROUSEL_H, style, age_group, title, step_label, headline, body_text, idx, total, is_carousel=True)
+    for idx, slide in enumerate(slide_plan(topic), start=1):
+        img = make_slide_image(topic, style, idx-1, slide, is_carousel=True)
         out_jpg = OUTPUT_DIR / f"carousel_{topic_id:02d}_slide_{idx}.jpg"
         img.save(out_jpg, quality=95)
         out_paths.append(out_jpg)
@@ -270,8 +307,14 @@ def publish_carousel_to_instagram(image_urls: list[str], caption: str) -> str:
 
 
 def build_caption(topic: dict) -> str:
-    bullets = "\n".join(f"✨ {p}" for p in topic["points"])
-    return f"Age {topic['age_group']}: {topic['title']}\n\n{topic['hook']}\n\n{bullets}\n\n{topic['cta']}\n\n{topic['hashtags']}"
+    hook, ideas = lesson_for(topic)
+    bullets = "\n".join(f"✨ {line}" for _, line in ideas)
+    tags = list(dict.fromkeys(t for t in topic["hashtags"].split() if t.startswith("#")))
+    for tag in ("#FinMinLove", "#MoneyHabits", "#MoneyLessons", "#EverydayFinance", "#MoneyMadeSimple"):
+        if tag.lower() not in {t.lower() for t in tags}:
+            tags.append(tag)
+    return (f"Ages {topic['age_group']} • {topic['title']}\n{hook}\n\n{bullets}\n\n"
+            f"{FOLLOW}\n\n{' '.join(tags[:5])}")
 
 
 def main():
