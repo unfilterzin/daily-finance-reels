@@ -62,3 +62,43 @@ jobs:
                     "limit:", quotas[0].get("config", {}).get("quota_total"))
           if not matches or not quotas:
               sys.exit("Read-only publishing access checks did not pass.")
+
+          import urllib.parse
+          details = read("debug_token?" + urllib.parse.urlencode({"input_token": token}), "Token metadata lookup")
+          if details and details.get("data"):
+              info = details["data"]
+              print("Token type:", info.get("type"), "correct app:", str(info.get("app_id")) == "996603459676996",
+                    "expires at:", info.get("expires_at"))
+          pages = read("me/accounts?fields=instagram_business_account,tasks", "Linked Page lookup")
+          if pages is not None:
+              matching = [p for p in pages.get("data", []) if p.get("instagram_business_account", {}).get("id") == expected_id]
+              print("Linked Page visible:", bool(matching))
+              if matching:
+                  print("Page content task:", "CREATE_CONTENT" in matching[0].get("tasks", []))
+
+          draft = urllib.request.Request(
+              "https://graph.facebook.com/v21.0/" + account + "/media",
+              headers={"Authorization": "Bearer " + token},
+              data=urllib.parse.urlencode({
+                  "image_url": "https://github.com/unfilterzin/daily-finance-reels/releases/download/post-9/carousel_02_slide_1.jpg",
+                  "is_carousel_item": "true",
+              }).encode(),
+          )
+          try:
+              with client.open(draft, timeout=40) as response:
+                  container = json.load(response)["id"]
+          except urllib.error.HTTPError as exc:
+              error = json.load(exc).get("error", {})
+              sys.exit(f"Unpublished media creation: HTTP {exc.code}, Meta code {error.get('code')}, subcode {error.get('error_subcode')}, trace {error.get('fbtrace_id')}")
+          import time
+          for _ in range(12):
+              report = read(container + "?fields=status_code", "Draft status")
+              status = (report or {}).get("status_code")
+              if status == "FINISHED":
+                  print("Meta created and processed the unpublished carousel item.")
+                  break
+              if status != "IN_PROGRESS":
+                  sys.exit("Draft processing stopped: " + str(status))
+              time.sleep(4)
+          else:
+              sys.exit("Draft processing did not finish in time.")
