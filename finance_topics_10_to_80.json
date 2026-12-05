@@ -113,7 +113,10 @@
     ],
     "cta": "Save this pizza trick and try it next month!",
     "hashtags": "#503020Rule #EasyBudget #CollegeLife #MoneyHabits",
-    "posted": false
+    "posted": true,
+    "posted_at": "2026-12-05T04:30:59.199446+00:00",
+    "ig_media_id": "17894053218621251",
+    "format": "carousel"
   },
   {
     "id": 8,
