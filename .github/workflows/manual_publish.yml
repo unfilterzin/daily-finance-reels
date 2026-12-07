@@ -69,7 +69,11 @@ jobs:
               if "drive.google.com" in url:
                   ext = "mp4" if fmt == "reel" else "jpg"
                   out_path = work_dir / f"media_{idx}.{ext}"
-                  downloaded = gdown.download(url=url, output=str(out_path), quiet=False, fuzzy=True)
+                  dl_url = url
+                  if "/file/d/" in url:
+                      file_id = url.split("/file/d/")[1].split("/")[0]
+                      dl_url = f"https://drive.google.com/uc?id={file_id}"
+                  downloaded = gdown.download(dl_url, str(out_path), quiet=False)
                   if not downloaded or not out_path.exists():
                       raise SystemExit(f"Failed to download Google Drive URL (ensure 'Anyone with the link' is enabled): {url}")
                   uploaded_files.append(str(out_path))
