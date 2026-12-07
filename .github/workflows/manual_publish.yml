@@ -1,0 +1,112 @@
+name: Manual Publish Approved Reel or Carousel
+
+on:
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "Post format (reel or carousel)"
+        required: true
+        default: "reel"
+        type: choice
+        options:
+          - reel
+          - carousel
+      media_urls:
+        description: "Direct public URL(s) or Google Drive file link(s), comma-separated for carousel"
+        required: true
+        type: string
+      caption:
+        description: "Instagram caption (including hashtags)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install gdown requests
+
+      - name: Prepare public media URLs
+        id: media
+        env:
+          MEDIA_URLS: ${{ inputs.media_urls }}
+          FORMAT: ${{ inputs.format }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_NUM: ${{ github.run_number }}
+        run: |
+          python - << 'EOF'
+          import os, subprocess, pathlib, json, gdown
+
+          raw_urls = [u.strip() for u in os.environ["MEDIA_URLS"].split(",") if u.strip()]
+          fmt = os.environ["FORMAT"]
+          repo = os.environ["REPO"]
+          run_num = os.environ["RUN_NUM"]
+          tag = f"manual-post-{run_num}"
+
+          work_dir = pathlib.Path("manual_media")
+          work_dir.mkdir(exist_ok=True)
+
+          final_urls = []
+          uploaded_files = []
+
+          for idx, url in enumerate(raw_urls, start=1):
+              if "drive.google.com" in url:
+                  ext = "mp4" if fmt == "reel" else "jpg"
+                  out_path = work_dir / f"media_{idx}.{ext}"
+                  downloaded = gdown.download(url=url, output=str(out_path), quiet=False, fuzzy=True)
+                  if not downloaded or not out_path.exists():
+                      raise SystemExit(f"Failed to download Google Drive URL (ensure 'Anyone with the link' is enabled): {url}")
+                  uploaded_files.append(str(out_path))
+                  final_urls.append(f"https://github.com/{repo}/releases/download/{tag}/{out_path.name}")
+              else:
+                  final_urls.append(url)
+
+          if uploaded_files:
+              subprocess.run(
+                  ["gh", "release", "create", tag, *uploaded_files, "--title", f"Manual Post #{run_num}", "--notes", "Approved media for Instagram publishing"],
+                  check=True,
+              )
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"urls_json={json.dumps(final_urls)}\n")
+          EOF
+
+      - name: Publish to Instagram (@finminlove)
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FORMAT: ${{ inputs.format }}
+          CAPTION: ${{ inputs.caption }}
+          URLS_JSON: ${{ steps.media.outputs.urls_json }}
+        run: |
+          python - << 'EOF'
+          import json, os
+          import insta_reel_automator as app
+
+          fmt = os.environ["FORMAT"]
+          caption = os.environ["CAPTION"]
+          urls = json.loads(os.environ["URLS_JSON"])
+
+          if fmt == "carousel":
+              result = app.publish_carousel_to_instagram(urls, caption)
+          else:
+              result = app.publish_reel_to_instagram(urls[0], caption)
+
+          print("Published successfully:", result)
+          EOF
