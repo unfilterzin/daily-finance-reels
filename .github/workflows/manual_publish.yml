@@ -51,7 +51,7 @@ jobs:
           RUN_NUM: ${{ github.run_number }}
         run: |
           python - << 'EOF'
-          import os, subprocess, pathlib, json, gdown
+          import os, subprocess, pathlib, json, gdown, zipfile
 
           raw_urls = [u.strip() for u in os.environ["MEDIA_URLS"].split(",") if u.strip()]
           fmt = os.environ["FORMAT"]
@@ -76,8 +76,18 @@ jobs:
                   downloaded = gdown.download(dl_url, str(out_path), quiet=False)
                   if not downloaded or not out_path.exists():
                       raise SystemExit(f"Failed to download Google Drive URL (ensure 'Anyone with the link' is enabled): {url}")
-                  uploaded_files.append(str(out_path))
-                  final_urls.append(f"https://github.com/{repo}/releases/download/{tag}/{out_path.name}")
+                  if zipfile.is_zipfile(out_path):
+                      with zipfile.ZipFile(out_path, "r") as zf:
+                          members = sorted(m for m in zf.namelist() if not m.endswith("/") and "__MACOSX" not in m and m.lower().endswith((".jpg", ".jpeg", ".png")))
+                          for m in members:
+                              dest = work_dir / pathlib.Path(m).name
+                              dest.write_bytes(zf.read(m))
+                              uploaded_files.append(str(dest))
+                              final_urls.append(f"https://github.com/{repo}/releases/download/{tag}/{dest.name}")
+                      out_path.unlink()
+                  else:
+                      uploaded_files.append(str(out_path))
+                      final_urls.append(f"https://github.com/{repo}/releases/download/{tag}/{out_path.name}")
               else:
                   final_urls.append(url)
 
