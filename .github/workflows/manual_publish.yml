@@ -101,7 +101,7 @@ jobs:
               f.write(f"urls_json={json.dumps(final_urls)}\n")
           EOF
 
-     - name: Send to Make.com Webhook (@finminlove)
+      - name: Send to Make.com Webhook (@finminlove)
         env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
           FORMAT: ${{ inputs.format }}
