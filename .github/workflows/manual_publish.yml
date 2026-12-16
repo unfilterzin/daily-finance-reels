@@ -101,26 +101,20 @@ jobs:
               f.write(f"urls_json={json.dumps(final_urls)}\n")
           EOF
 
-      - name: Publish to Instagram (@finminlove)
+     - name: Send to Make.com Webhook (@finminlove)
         env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
           FORMAT: ${{ inputs.format }}
           CAPTION: ${{ inputs.caption }}
           URLS_JSON: ${{ steps.media.outputs.urls_json }}
         run: |
           python - << 'EOF'
-          import json, os
-          import insta_reel_automator as app
-
-          fmt = os.environ["FORMAT"]
-          caption = os.environ["CAPTION"]
-          urls = json.loads(os.environ["URLS_JSON"])
-
-          if fmt == "carousel":
-              result = app.publish_carousel_to_instagram(urls, caption)
-          else:
-              result = app.publish_reel_to_instagram(urls[0], caption)
-
-          print("Published successfully:", result)
+          import json, os, requests
+          payload = {
+              "format": os.environ["FORMAT"],
+              "urls": json.loads(os.environ["URLS_JSON"]),
+              "caption": os.environ["CAPTION"],
+          }
+          resp = requests.request("POST", os.environ["MAKE_WEBHOOK_URL"].strip(), json=payload, timeout=30)
+          resp.raise_for_status()
           EOF
