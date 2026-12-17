@@ -7,8 +7,12 @@
     "publish_at_ist": "2026-12-17T12:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1I674AB-8scoSG5f8CNo6q9F3NE7Hle9e/view",
     "caption": "Can ₹10,000/month quietly become ₹1 Crore? 🌱🪙\n\nAt 12% over 20 years, a steady ₹10K SIP grows to ~₹99.91 lakh—and a 10% annual step-up gets you there even faster. Automate it once, stay patient, and enjoy your life today. 💛\n\nSave this for your next SIP date & follow @finminlove!\n\n#SIP #Compounding #WealthBuilding #PersonalFinanceIndia #finminlove",
-    "status": "pending",
-    "attempts": 0
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-17T16:43:46.403336+00:00",
+    "release_tag": "sched-quiet-wealth-sip-reel-4-a1",
+    "published_via": "direct_ig_api:18125092679585749",
+    "permalink": "https://www.instagram.com/reel/DhDok3nQwH9/"
   },
   {
     "id": "quiet-wealth-sip-carousel",
@@ -18,8 +22,12 @@
     "publish_at_ist": "2026-12-17T12:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1MNxgQoCLRHFlt6t8N9SiIREpxTMlG4ec/view,https://drive.google.com/file/d/1jcHeWmMxuO78g_HrFPDd9RA94wCozOjC/view,https://drive.google.com/file/d/1V5FYTq9-Cf2rlWEHRaPSUdqEvWDY9w7N/view,https://drive.google.com/file/d/1uKTHY1lEcUe1I0IGfU6XxgtMv4jiOzwC/view,https://drive.google.com/file/d/18zl3dLSMgA6eLwR7UTx6xwXHzLTDHCOL/view,https://drive.google.com/file/d/1hf4g5jE4I9YrJPLLsMMtqS6KgBqIVUiK/view,https://drive.google.com/file/d/1_aaxuvIzrY3AFx93Pso3RqebQ--PzRFo/view",
     "caption": "Swipe through Ananya's ₹10K/Month Quiet Wealth Formula—and how a 10% step-up accelerates your ₹1 Crore goal. 🌱✨\n\n#SIP #Compounding #MoneyMindset #PersonalFinanceIndia #finminlove",
-    "status": "pending",
-    "attempts": 0
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-17T16:45:23.484761+00:00",
+    "release_tag": "sched-quiet-wealth-sip-carousel-4-a1",
+    "published_via": "make_webhook",
+    "fallback_reason": "403 Client Error: Forbidden for url: https://graph.facebook.com/v21.0/17841430057224132/media_publish"
   },
   {
     "id": "smart-money-p1-ppf-elss-nps-reel",
@@ -29,7 +37,12 @@
     "publish_at_ist": "2026-12-17T20:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1affiIKgYbH9UJz7hgO8cwFxbix8lXAkD/view",
     "caption": "PPF vs ELSS vs NPS in India — stop picking the wrong 80C tax saver! ⚡\n\n• PPF = 15-yr lock-in (safe, tax-free)\n• ELSS = 3-yr lock-in (equity growth)\n• NPS = locked till 60 (extra retirement tax break)\n\nSend this to a friend stressed about March tax saving.\nComment TAX and I'll DM you the quick 10-second comparison sheet!\n\nPart 1/3 — follow @finminlove for Part 2 tomorrow.\n#PPFvsELSS #TaxSavingIndia #PersonalFinanceIndia #SmartMoneyTips",
-    "status": "pending"
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-17T16:46:54.649321+00:00",
+    "release_tag": "sched-smart-money-p1-ppf-elss-nps-reel-4-a1",
+    "published_via": "direct_ig_api:18354915676249921",
+    "permalink": "https://www.instagram.com/reel/DhDo5WOhGNK/"
   },
   {
     "id": "smart-money-p1-ppf-elss-nps-carousel",
@@ -39,7 +52,12 @@
     "publish_at_ist": "2026-12-17T20:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1ftzCYTPVFXf_v-LU-kSm3wE1t7nJQsdi/view,https://drive.google.com/file/d/1MxUFJAZIN3ie94ZeJp8h2YnMn7nyu16w/view,https://drive.google.com/file/d/1Xe1SkWsJXXrJ6X6XqgJZbym3oktjihNA/view,https://drive.google.com/file/d/16ZWWaOaov5MbTyRiiB-32RbKSmMdtEYJ/view,https://drive.google.com/file/d/1gjfNHGHw2jw3GqUO4OlIMYB8v18Anryh/view,https://drive.google.com/file/d/1R9Hrk6_zqJCvifIlDTgIAVwd0CX-vOGH/view,https://drive.google.com/file/d/1PdLb7Kc3YJBSae1GHKmGGFYf511Q1YSj/view",
     "caption": "PPF vs ELSS vs NPS: which tax-saving investment actually fits your 20s? 🧾\n\nSwipe Maya's side-by-side breakdown of lock-in, risk, and liquidity before the March tax rush. Save this post for tax season and share it with a coworker.\n\nComment TAX for the 10-second cheat sheet in your DMs!\nPart 1/3 — follow @finminlove for Part 2 tomorrow.\n#PPFvsELSS #TaxSavingIndia #Section80C #PersonalFinanceIndia",
-    "status": "pending"
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-17T16:48:12.639610+00:00",
+    "release_tag": "sched-smart-money-p1-ppf-elss-nps-carousel-4-a1",
+    "published_via": "make_webhook",
+    "fallback_reason": "403 Client Error: Forbidden for url: https://graph.facebook.com/v21.0/17841430057224132/media_publish"
   },
   {
     "id": "smart-money-p2-digital-gold-reel",
