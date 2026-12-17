@@ -98,5 +98,45 @@
     "media_urls": "https://drive.google.com/file/d/195XMLUaUtav9td3AWkzsaQNUD4kxNmZX/view,https://drive.google.com/file/d/1byR5RexH2k8v3EMBAIC4FOzk0tKDezvT/view,https://drive.google.com/file/d/1XgMUDks-CWXKt9Mbe6FHXTNFRuH-lstL/view,https://drive.google.com/file/d/1oF4RX2F2j4kR_qcRv0tGfqTVkj-JIdwG/view,https://drive.google.com/file/d/12DPaz2ffaU2ipMlpbCSN666kUQvL5QVR/view,https://drive.google.com/file/d/1-s5bQhz5C28sc3sqgqAnBbgOV-BQu-Zy/view,https://drive.google.com/file/d/1kQyrm71_fBSraNWoKcvHhnrgGVW0sV2N/view",
     "caption": "Swipe through Tara's Rent vs. Buy checklist: EMI ≤ 35%, 20% down, and a 6-month buffer before signing. 🏡✨\n\n#RentVsBuy #HomeBuyingIndia #PersonalFinanceIndia #finminlove",
     "status": "pending"
+  },
+  {
+    "id": "payday-ep6-reel",
+    "title": "PAYDAY PLAYBOOK Ep. 6 - Reel",
+    "format": "reel",
+    "publish_at_utc": "2026-12-18T23:00:00Z",
+    "publish_at_ist": "2026-12-19T04:30:00+05:30",
+    "media_urls": "https://drive.google.com/file/d/1MNhZ3g0XqmI1jhMY1_alfURlGFzg0WGc/view",
+    "caption": "One hospital bill can wipe out 2 years of SIPs. Before chasing 12% returns in your 20s, lock your personal safety net: ₹5L–₹10L personal health insurance + ₹1 Cr pure term cover (~₹1,200/mo total), and skip mixed ULIPs. Save this checklist and comment SHIELD if you’re covered outside work! #HealthInsuranceIndia #TermInsurance #PersonalFinanceIndia #PaydayPlaybook #FinMinLove",
+    "status": "pending"
+  },
+  {
+    "id": "payday-ep6-carousel",
+    "title": "PAYDAY PLAYBOOK Ep. 6 - Carousel",
+    "format": "carousel",
+    "publish_at_utc": "2026-12-19T07:00:00Z",
+    "publish_at_ist": "2026-12-19T12:30:00+05:30",
+    "media_urls": "https://drive.google.com/file/d/12ZraER3Ufdn6B9jUCI7Nwm2ZxX3SrXg5/view",
+    "caption": "One hospital bill can wipe out 2 years of SIPs. Before chasing 12% returns in your 20s, lock your personal safety net: ₹5L–₹10L personal health insurance + ₹1 Cr pure term cover (~₹1,200/mo total), and skip mixed ULIPs. Save this checklist and comment SHIELD if you’re covered outside work! #HealthInsuranceIndia #TermInsurance #PersonalFinanceIndia #PaydayPlaybook #FinMinLove",
+    "status": "pending"
+  },
+  {
+    "id": "payday-ep7-reel",
+    "title": "PAYDAY PLAYBOOK Ep. 7 - Reel",
+    "format": "reel",
+    "publish_at_utc": "2026-12-19T15:00:00Z",
+    "publish_at_ist": "2026-12-19T20:30:00+05:30",
+    "media_urls": "https://drive.google.com/file/d/1azJS0fItCeVKONFjx96F3ofpEq_dz0D7/view",
+    "caption": "₹1 Lakh isn't an emergency fund—one layoff or family medical gap can wipe it out. Multiply only your monthly essentials by 6 (₹25k/mo = ₹1.5L), split 50/50 between an auto-sweep FD and a liquid mutual fund, and never park it in stocks. How many months are you covered right now? Comment your number below and share with a friend who keeps everything in one savings account! #EmergencyFund #PersonalFinanceIndia #PaydayPlaybook #FinMinLove #MoneyHabits",
+    "status": "pending"
+  },
+  {
+    "id": "payday-ep7-carousel",
+    "title": "PAYDAY PLAYBOOK Ep. 7 - Carousel",
+    "format": "carousel",
+    "publish_at_utc": "2026-12-19T23:00:00Z",
+    "publish_at_ist": "2026-12-20T04:30:00+05:30",
+    "media_urls": "https://drive.google.com/file/d/189Qi_5p8vHbddrcSVnwdQcS2EENdPlqp/view",
+    "caption": "₹1 Lakh isn't an emergency fund—one layoff or family medical gap can wipe it out. Multiply only your monthly essentials by 6 (₹25k/mo = ₹1.5L), split 50/50 between an auto-sweep FD and a liquid mutual fund, and never park it in stocks. How many months are you covered right now? Comment your number below and share with a friend who keeps everything in one savings account! #EmergencyFund #PersonalFinanceIndia #PaydayPlaybook #FinMinLove #MoneyHabits",
+    "status": "pending"
   }
 ]
