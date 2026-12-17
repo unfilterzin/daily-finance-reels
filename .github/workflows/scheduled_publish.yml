@@ -1,0 +1,162 @@
+name: Scheduled Publish Queue (@finminlove)
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scheduled-publish-queue
+  cancel-in-progress: false
+
+jobs:
+  process_queue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for due posts
+        id: check
+        run: |
+          python - << 'EOF'
+          import json, os, pathlib
+          from datetime import datetime, timezone
+
+          qpath = pathlib.Path("scheduled_posts.json")
+          if not qpath.exists():
+              print("No scheduled_posts.json found.")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write("has_due=false\n")
+              raise SystemExit(0)
+
+          posts = json.loads(qpath.read_text(encoding="utf-8"))
+          now = datetime.now(timezone.utc)
+          due = []
+          for p in posts:
+              if p.get("status") == "pending":
+                  dt = datetime.fromisoformat(p["publish_at_utc"].replace("Z", "+00:00"))
+                  if dt <= now:
+                      due.append(p["id"])
+          print(f"UTC now: {now.isoformat()}, Due IDs: {due}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"has_due={'true' if due else 'false'}\n")
+          EOF
+
+      - name: Set up Python
+        if: steps.check.outputs.has_due == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        if: steps.check.outputs.has_due == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install gdown requests
+
+      - name: Publish due posts
+        if: steps.check.outputs.has_due == 'true'
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_NUM: ${{ github.run_number }}
+        run: |
+          python - << 'EOF'
+          import json, os, pathlib, subprocess, zipfile, requests, gdown
+          from datetime import datetime, timezone
+
+          qpath = pathlib.Path("scheduled_posts.json")
+          posts = json.loads(qpath.read_text(encoding="utf-8"))
+          now = datetime.now(timezone.utc)
+          repo = os.environ["REPO"]
+          run_num = os.environ["RUN_NUM"]
+          webhook_url = os.environ["MAKE_WEBHOOK_URL"].strip()
+
+          changed = False
+          for idx_post, post in enumerate(posts, start=1):
+              if post.get("status") != "pending":
+                  continue
+              dt = datetime.fromisoformat(post["publish_at_utc"].replace("Z", "+00:00"))
+              if dt > now:
+                  continue
+
+              pid = post.get("id", f"post-{idx_post}")
+              fmt = post["format"]
+              raw_urls = [u.strip() for u in post["media_urls"].split(",") if u.strip()]
+              caption = post["caption"]
+              tag = f"sched-{pid}-{run_num}"
+
+              work_dir = pathlib.Path(f"sched_media_{idx_post}")
+              work_dir.mkdir(exist_ok=True)
+              final_urls = []
+              uploaded_files = []
+
+              try:
+                  for idx, url in enumerate(raw_urls, start=1):
+                      if "drive.google.com" in url:
+                          ext = "mp4" if fmt == "reel" else "jpg"
+                          out_path = work_dir / f"media_{idx}.{ext}"
+                          dl_url = url
+                          if "/file/d/" in url:
+                              file_id = url.split("/file/d/")[1].split("/")[0]
+                              dl_url = f"https://drive.google.com/uc?id={file_id}"
+                          downloaded = gdown.download(dl_url, str(out_path), quiet=False)
+                          if not downloaded or not out_path.exists():
+                              raise RuntimeError(f"Failed to download Drive URL: {url}")
+                          if zipfile.is_zipfile(out_path):
+                              with zipfile.ZipFile(out_path, "r") as zf:
+                                  members = sorted(m for m in zf.namelist() if not m.endswith("/") and "__MACOSX" not in m and m.lower().endswith((".jpg", ".jpeg", ".png")))
+                                  for m in members:
+                                      dest = work_dir / pathlib.Path(m).name
+                                      dest.write_bytes(zf.read(m))
+                                      uploaded_files.append(str(dest))
+                                      final_urls.append(f"https://github.com/{repo}/releases/download/{tag}/{dest.name}")
+                              out_path.unlink()
+                          else:
+                              uploaded_files.append(str(out_path))
+                              final_urls.append(f"https://github.com/{repo}/releases/download/{tag}/{out_path.name}")
+                      else:
+                          final_urls.append(url)
+
+                  if uploaded_files:
+                      subprocess.run(
+                          ["gh", "release", "create", tag, *uploaded_files, "--title", f"Scheduled Post {pid}", "--notes", "Auto-published approved media for @finminlove"],
+                          check=True,
+                      )
+
+                  resp = requests.post(
+                      webhook_url,
+                      json={"format": fmt, "urls": final_urls, "caption": caption},
+                      timeout=30,
+                  )
+                  resp.raise_for_status()
+                  post["status"] = "published"
+                  post["published_at_utc"] = datetime.now(timezone.utc).isoformat()
+                  post["release_tag"] = tag
+                  changed = True
+                  print(f"Published {pid} ({fmt}) successfully.")
+              except Exception as exc:
+                  post["status"] = "failed"
+                  post["error"] = str(exc)
+                  changed = True
+                  print(f"FAILED {pid}: {exc}")
+
+          if changed:
+              qpath.write_text(json.dumps(posts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          EOF
+
+      - name: Commit updated queue
+        if: steps.check.outputs.has_due == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet scheduled_posts.json; then
+            git add scheduled_posts.json
+            git commit -m "chore: update scheduled_posts.json after auto-publish"
+            git push
+          fi
