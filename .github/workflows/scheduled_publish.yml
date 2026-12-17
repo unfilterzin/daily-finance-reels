@@ -116,7 +116,14 @@ jobs:
                   poll_ig(cid, 120)
               pub = requests.post(f"{base}/media_publish", data={"creation_id": cid, "access_token": ig_token}, timeout=30)
               pub.raise_for_status()
-              return pub.json().get("id")
+              ig_media_id = pub.json().get("id")
+              permalink = None
+              try:
+                  pm = requests.get(f"https://graph.facebook.com/v21.0/{ig_media_id}", params={"fields": "permalink", "access_token": ig_token}, timeout=20).json()
+                  permalink = pm.get("permalink")
+              except Exception:
+                  pass
+              return ig_media_id, permalink
 
           changed = False
           for idx_post, post in enumerate(posts, start=1):
@@ -166,26 +173,30 @@ jobs:
                   if uploaded:
                       subprocess.run(["gh", "release", "create", tag, *uploaded, "--title", f"Scheduled {pid}", "--notes", "@finminlove"], check=True)
 
-                  route_used, make_err = None, None
-                  if webhook_url:
-                      try:
-                          resp = requests.post(webhook_url, json={"format": fmt, "urls": final_urls, "caption": caption}, timeout=30)
-                          resp.raise_for_status()
-                          route_used = "make_webhook"
-                      except Exception as e:
-                          make_err = str(e)
-                          print(f"[primary] Make.com failed for {pid}: {make_err}. Trying direct IG API...")
+                  route_used, ig_err, permalink = None, None, None
+                  try:
+                      ig_id, permalink = publish_ig_direct(fmt, final_urls, caption)
+                      route_used = f"direct_ig_api:{ig_id}"
+                  except Exception as e:
+                      ig_err = str(e)
+                      print(f"[primary] Direct IG API failed for {pid}: {ig_err}. Trying Make.com fallback...")
+
+                  if route_used is None and webhook_url:
+                      resp = requests.post(webhook_url, json={"format": fmt, "urls": final_urls, "caption": caption}, timeout=30)
+                      resp.raise_for_status()
+                      route_used = "make_webhook"
 
                   if route_used is None:
-                      ig_id = publish_ig_direct(fmt, final_urls, caption)
-                      route_used = f"direct_ig_api:{ig_id}"
+                      raise RuntimeError(f"Both direct IG API and Make.com failed: {ig_err}")
 
                   post["status"] = "published"
                   post["published_at_utc"] = datetime.now(timezone.utc).isoformat()
                   post["release_tag"] = tag
                   post["published_via"] = route_used
-                  if make_err:
-                      post["fallback_reason"] = make_err
+                  if permalink:
+                      post["permalink"] = permalink
+                  if ig_err:
+                      post["fallback_reason"] = ig_err
                   print(f"[primary] Published {pid} via {route_used}")
               except Exception as exc:
                   post["last_error"] = str(exc)
