@@ -174,12 +174,19 @@ jobs:
                       subprocess.run(["gh", "release", "create", tag, *uploaded, "--title", f"Scheduled {pid}", "--notes", "@finminlove"], check=True)
 
                   route_used, ig_err, permalink = None, None, None
-                  try:
-                      ig_id, permalink = publish_ig_direct(fmt, final_urls, caption)
-                      route_used = f"direct_ig_api:{ig_id}"
-                  except Exception as e:
-                      ig_err = str(e)
-                      print(f"[primary] Direct IG API failed for {pid}: {ig_err}. Trying Make.com fallback...")
+                  for ig_try in (1, 2):
+                      try:
+                          ig_id, permalink = publish_ig_direct(fmt, final_urls, caption)
+                          route_used = f"direct_ig_api:{ig_id}"
+                          break
+                      except Exception as e:
+                          ig_err = str(e)
+                          print(f"[primary] Direct IG API try {ig_try}/2 failed for {pid}: {ig_err}")
+                          if ig_try == 1:
+                              print("[primary] Cooling down 60s before retrying direct IG API...")
+                              time.sleep(60)
+                  if route_used is None:
+                      print(f"[primary] Trying Make.com fallback for {pid}...")
 
                   if route_used is None and webhook_url:
                       resp = requests.post(webhook_url, json={"format": fmt, "urls": final_urls, "caption": caption}, timeout=30)
@@ -198,6 +205,7 @@ jobs:
                   if ig_err:
                       post["fallback_reason"] = ig_err
                   print(f"[primary] Published {pid} via {route_used}")
+                  time.sleep(45)
               except Exception as exc:
                   post["last_error"] = str(exc)
                   if post["attempts"] >= 3:
