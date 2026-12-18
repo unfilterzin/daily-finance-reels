@@ -2,8 +2,10 @@ name: Backup Publish Watchdog (@finminlove)
 
 on:
   schedule:
-    - cron: '30 1,4,7,10,13,16,19,22 * * *'
-    - cron: '0 3,6,9,12,15,18,21,0 * * *'
+    # Targeted off-peak minutes around 12:30 PM IST (07:00 UTC) & 8:30 PM IST (15:00 UTC)
+    # Avoids GitHub's heavily congested :00 minute and covers both peak slots reliably
+    - cron: '11,41 7,15 * * *'
+    - cron: '26 8,16 * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,12 +22,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check for overdue posts (20+ min)
+      - name: Check for due posts
         id: check
         run: |
           python - << 'EOF'
           import json, os, pathlib
-          from datetime import datetime, timezone, timedelta
+          from datetime import datetime, timezone
 
           qpath = pathlib.Path("scheduled_posts.json")
           if not qpath.exists():
@@ -34,14 +36,14 @@ jobs:
               raise SystemExit(0)
 
           posts = json.loads(qpath.read_text(encoding="utf-8"))
-          cutoff = datetime.now(timezone.utc) - timedelta(minutes=20)
+          cutoff = datetime.now(timezone.utc)
           due = [
               p["id"] for p in posts
               if p.get("status") == "pending"
               and int(p.get("attempts", 0)) < 3
               and datetime.fromisoformat(p["publish_at_utc"].replace("Z", "+00:00")) <= cutoff
           ]
-          print(f"[backup] Overdue IDs: {due}")
+          print(f"[backup] Due IDs: {due}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"has_due={'true' if due else 'false'}\n")
           EOF
@@ -56,9 +58,9 @@ jobs:
         if: steps.check.outputs.has_due == 'true'
         run: |
           python -m pip install --upgrade pip
-          pip install gdown requests
+          pip install gdown requests Pillow
 
-      - name: Publish overdue posts (Make.com primary, IG Graph API fallback)
+      - name: Publish due posts (Direct IG Graph API primary, Make.com fallback)
         if: steps.check.outputs.has_due == 'true'
         env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
@@ -70,16 +72,26 @@ jobs:
         run: |
           python - << 'EOF'
           import json, os, pathlib, subprocess, time, zipfile, requests, gdown
-          from datetime import datetime, timezone, timedelta
+          from datetime import datetime, timezone
+          from PIL import Image
 
           qpath = pathlib.Path("scheduled_posts.json")
           posts = json.loads(qpath.read_text(encoding="utf-8"))
-          cutoff = datetime.now(timezone.utc) - timedelta(minutes=20)
+          cutoff = datetime.now(timezone.utc)
           repo = os.environ["REPO"]
           run_num = os.environ["RUN_NUM"]
           webhook_url = os.environ.get("MAKE_WEBHOOK_URL", "").strip()
           ig_user_id = os.environ.get("IG_USER_ID", "").strip()
           ig_token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+
+          def ensure_real_jpeg(img_path: pathlib.Path) -> pathlib.Path:
+              # Meta IG Graph API strictly requires genuine RGB JPEG for carousel image_url
+              jpg_path = img_path.with_suffix(".jpg")
+              with Image.open(img_path) as im:
+                  im.convert("RGB").save(jpg_path, format="JPEG", quality=92, optimize=True)
+              if img_path != jpg_path and img_path.exists():
+                  img_path.unlink()
+              return jpg_path
 
           def poll_ig(cid, timeout_s=180):
               url = f"https://graph.facebook.com/v21.0/{cid}"
@@ -89,9 +101,14 @@ jobs:
                   if data.get("status_code") == "FINISHED":
                       return True
                   if data.get("status_code") == "ERROR":
-                      raise RuntimeError(f"IG error: {data}")
+                      raise RuntimeError(f"IG container error: {data}")
                   time.sleep(5)
               raise RuntimeError(f"IG timeout: {cid}")
+
+          def check_resp(resp, label):
+              if not resp.ok:
+                  raise RuntimeError(f"{label} HTTP {resp.status_code}: {resp.text[:400]}")
+              return resp.json()
 
           def publish_ig_direct(fmt, urls, caption):
               if not ig_user_id or not ig_token:
@@ -99,24 +116,27 @@ jobs:
               base = f"https://graph.facebook.com/v21.0/{ig_user_id}"
               if fmt == "reel":
                   r = requests.post(f"{base}/media", data={"media_type": "REELS", "video_url": urls[0], "caption": caption, "share_to_feed": "true", "access_token": ig_token}, timeout=30)
-                  r.raise_for_status()
-                  cid = r.json()["id"]
+                  cid = check_resp(r, "create_reel")["id"]
                   poll_ig(cid, 240)
               else:
                   children = []
-                  for u in urls:
+                  for idx_u, u in enumerate(urls, start=1):
                       rc = requests.post(f"{base}/media", data={"image_url": u, "is_carousel_item": "true", "access_token": ig_token}, timeout=30)
-                      rc.raise_for_status()
-                      chid = rc.json()["id"]
+                      chid = check_resp(rc, f"create_child_{idx_u}")["id"]
                       poll_ig(chid, 120)
                       children.append(chid)
                   rp = requests.post(f"{base}/media", data={"media_type": "CAROUSEL", "children": ",".join(children), "caption": caption, "access_token": ig_token}, timeout=30)
-                  rp.raise_for_status()
-                  cid = rp.json()["id"]
+                  cid = check_resp(rp, "create_carousel")["id"]
                   poll_ig(cid, 120)
               pub = requests.post(f"{base}/media_publish", data={"creation_id": cid, "access_token": ig_token}, timeout=30)
-              pub.raise_for_status()
-              return pub.json().get("id")
+              ig_media_id = check_resp(pub, "media_publish").get("id")
+              permalink = None
+              try:
+                  pm = requests.get(f"https://graph.facebook.com/v21.0/{ig_media_id}", params={"fields": "permalink", "access_token": ig_token}, timeout=20).json()
+                  permalink = pm.get("permalink")
+              except Exception:
+                  pass
+              return ig_media_id, permalink
 
           changed = False
           for idx_post, post in enumerate(posts, start=1):
@@ -134,8 +154,8 @@ jobs:
               fmt = post["format"]
               raw_urls = [u.strip() for u in post["media_urls"].split(",") if u.strip()]
               caption = post["caption"]
-              tag = f"bkp-{pid}-{run_num}-a{attempts + 1}"
-              work_dir = pathlib.Path(f"bkp_media_{idx_post}")
+              tag = f"sched-{pid}-{run_num}-a{attempts + 1}"
+              work_dir = pathlib.Path(f"sched_media_{idx_post}")
               work_dir.mkdir(exist_ok=True)
               final_urls, uploaded = [], []
               post["attempts"] = attempts + 1
@@ -144,7 +164,7 @@ jobs:
               try:
                   for idx, url in enumerate(raw_urls, start=1):
                       if "drive.google.com" in url:
-                          ext = "mp4" if fmt == "reel" else "jpg"
+                          ext = "mp4" if fmt == "reel" else "png"
                           out_path = work_dir / f"media_{idx}.{ext}"
                           dl_url = f"https://drive.google.com/uc?id={url.split('/file/d/')[1].split('/')[0]}" if "/file/d/" in url else url
                           if not gdown.download(dl_url, str(out_path), quiet=False) or not out_path.exists():
@@ -154,39 +174,53 @@ jobs:
                                   for m in sorted(m for m in zf.namelist() if not m.endswith("/") and "__MACOSX" not in m and m.lower().endswith((".jpg", ".jpeg", ".png"))):
                                       dest = work_dir / pathlib.Path(m).name
                                       dest.write_bytes(zf.read(m))
+                                      if fmt == "carousel":
+                                          dest = ensure_real_jpeg(dest)
                                       uploaded.append(str(dest))
                                       final_urls.append(f"https://github.com/{repo}/releases/download/{tag}/{dest.name}")
                               out_path.unlink()
                           else:
+                              if fmt == "carousel":
+                                  out_path = ensure_real_jpeg(out_path)
                               uploaded.append(str(out_path))
                               final_urls.append(f"https://github.com/{repo}/releases/download/{tag}/{out_path.name}")
                       else:
                           final_urls.append(url)
 
                   if uploaded:
-                      subprocess.run(["gh", "release", "create", tag, *uploaded, "--title", f"Backup {pid}", "--notes", "@finminlove"], check=True)
+                      subprocess.run(["gh", "release", "create", tag, *uploaded, "--title", f"Scheduled {pid}", "--notes", "@finminlove"], check=True)
 
-                  route_used, make_err = None, None
-                  if webhook_url:
+                  route_used, ig_err, permalink = None, None, None
+                  for ig_try in (1, 2):
                       try:
-                          resp = requests.post(webhook_url, json={"format": fmt, "urls": final_urls, "caption": caption}, timeout=30)
-                          resp.raise_for_status()
-                          route_used = "make_webhook"
+                          ig_id, permalink = publish_ig_direct(fmt, final_urls, caption)
+                          route_used = f"direct_ig_api:{ig_id}"
+                          break
                       except Exception as e:
-                          make_err = str(e)
-                          print(f"[backup] Make.com failed for {pid}: {make_err}. Trying direct IG API...")
+                          ig_err = str(e)
+                          print(f"[backup] Direct IG API try {ig_try}/2 failed for {pid}: {ig_err}")
+                          if ig_try == 1:
+                              print("[backup] Cooling down 60s before retrying direct IG API...")
+                              time.sleep(60)
+
+                  if route_used is None and webhook_url:
+                      resp = requests.post(webhook_url, json={"format": fmt, "urls": final_urls, "caption": caption}, timeout=30)
+                      resp.raise_for_status()
+                      route_used = "make_webhook"
 
                   if route_used is None:
-                      ig_id = publish_ig_direct(fmt, final_urls, caption)
-                      route_used = f"direct_ig_api:{ig_id}"
+                      raise RuntimeError(f"Both direct IG API and Make.com failed: {ig_err}")
 
                   post["status"] = "published"
                   post["published_at_utc"] = datetime.now(timezone.utc).isoformat()
                   post["release_tag"] = tag
                   post["published_via"] = route_used
-                  if make_err:
-                      post["fallback_reason"] = make_err
+                  if permalink:
+                      post["permalink"] = permalink
+                  if ig_err:
+                      post["fallback_reason"] = ig_err
                   print(f"[backup] Published {pid} via {route_used}")
+                  time.sleep(45)
               except Exception as exc:
                   post["last_error"] = str(exc)
                   if post["attempts"] >= 3:
