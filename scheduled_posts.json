@@ -67,7 +67,12 @@
     "publish_at_ist": "2026-12-18T12:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1JyuJHpQVre7niWOIdgmtblvCUBzSRMvS/view",
     "caption": "Digital Gold hidden charges in India: why you're losing ~6% on day one. 🚨\n\nApp gold buy-sell spreads (3–6%) + 3% GST quietly eat your returns. Gold ETFs cost under 1%.\n\nSend this to someone buying ₹101 digital gold every month.\nComment GOLD and I'll DM you the 3-point Digital Gold vs ETF check!\n\nPart 2/3 — follow @finminlove for Part 3 tomorrow.\n#DigitalGold #GoldETF #PersonalFinanceIndia #SmartMoneyTips",
-    "status": "pending"
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-18T08:39:08.129461+00:00",
+    "release_tag": "sched-smart-money-p2-digital-gold-reel-9-a1",
+    "published_via": "direct_ig_api:17963532828317589",
+    "permalink": "https://www.instagram.com/reel/DhFV6rwOZAj/"
   },
   {
     "id": "smart-money-p2-digital-gold-carousel",
@@ -77,7 +82,12 @@
     "publish_at_ist": "2026-12-18T12:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1u_rIUny4mIbUci1hUqNLan239kVttAnS/view,https://drive.google.com/file/d/11ft6q7F78n-4ZgwJxrrHJQ8sLIH-WJK5/view,https://drive.google.com/file/d/1JKatKc9hyC7K9MUHtB5RyTlg5DPJMqTj/view,https://drive.google.com/file/d/17zFxNPUsqopofe19OiF0NZHFREozL0kS/view,https://drive.google.com/file/d/1VrAZa1y2J7Hv5f98UycyaQ3dtIM8Ewwn/view,https://drive.google.com/file/d/1_708zRnNCcdeD4gjp2Pi53Xt0fqQLmZ1/view,https://drive.google.com/file/d/1pvSRmvgyw-xEc6t9QY8wJUesqxn1rDEX/view",
     "caption": "Digital Gold vs Gold ETF in India — check the hidden 6% gap before you buy! 🪙\n\nSwipe Zoya's clean breakdown of spreads, GST, storage safety, and liquidity. Save this before your next festive gold purchase.\n\nComment GOLD for the 3-point comparison checklist in your DMs!\nPart 2/3 — follow @finminlove for Part 3 tomorrow.\n#GoldETF #DigitalGold #GoldInvestingIndia #PersonalFinanceIndia",
-    "status": "pending"
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-18T08:40:25.781564+00:00",
+    "release_tag": "sched-smart-money-p2-digital-gold-carousel-9-a1",
+    "published_via": "make_webhook",
+    "fallback_reason": "403 Client Error: Forbidden for url: https://graph.facebook.com/v21.0/17841430057224132/media_publish"
   },
   {
     "id": "smart-money-p3-nocost-emi-reel",
