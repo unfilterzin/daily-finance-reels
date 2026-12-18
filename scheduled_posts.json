@@ -97,7 +97,12 @@
     "publish_at_ist": "2026-12-18T20:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1Enxnc5vXeqOjXJXa_EaLMgTOGzDIMNs9/view",
     "caption": "No-Cost EMI hidden charges in India: that 'free' checkout isn't free! 🔥\n\nAlways check 3 traps first: processing fee + GST, lost instant cash discount, and the 24-hour pause rule.\n\nSend this to the friend who always taps No-Cost EMI during sale season.\nComment EMI and I'll DM you the 10-second checkout check!\n\nPart 3/3 — follow @finminlove for our next series!\n#NoCostEMI #ShoppingTraps #PersonalFinanceIndia #MoneyHabits",
-    "status": "pending"
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-18T19:40:37.386317+00:00",
+    "release_tag": "sched-smart-money-p3-nocost-emi-reel-11-a1",
+    "published_via": "direct_ig_api:18033887276697126",
+    "permalink": "https://www.instagram.com/reel/DhGhngxhrsv/"
   },
   {
     "id": "smart-money-p3-nocost-emi-carousel",
@@ -107,7 +112,12 @@
     "publish_at_ist": "2026-12-18T20:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1fZqUXXsddirEYeFJq6P0d8RanLHArX7P/view,https://drive.google.com/file/d/1oT87XIRREuUathwQF7LRW3SMcao-ErzJ/view,https://drive.google.com/file/d/1BPqJWw8Yr57jSB2ia2m-rA5fXHQW2vKw/view,https://drive.google.com/file/d/1hjV6BImTgjty0fV4s3eAOrbzZQbL9ASp/view,https://drive.google.com/file/d/1dUPdkYPEOv6wXdxEmWG0dpPimCb1Ep9T/view,https://drive.google.com/file/d/1bwsShCNBl2zl1N-_fwiAT9wEW4aQhRya/view,https://drive.google.com/file/d/1OhR5dGEWQrcl4e_reXye0DEzj988x2fK/view",
     "caption": "No-Cost EMI isn't actually ₹0 — check these 3 hidden costs before checkout. 🛍️\n\nSwipe Nisha's 3-second rule for festive sales, gadgets, and big-ticket buys. Save this for your next online sale!\n\nComment EMI for the 10-second checkout checklist in your DMs!\nPart 3/3 — follow @finminlove for Series 2.\n#NoCostEMI #SmartShoppingIndia #PersonalFinanceIndia #MoneyTips",
-    "status": "pending"
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-18T19:45:03.186405+00:00",
+    "release_tag": "sched-smart-money-p3-nocost-emi-carousel-11-a1",
+    "published_via": "make_webhook",
+    "fallback_reason": "media_publish HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think we made a mistake.\",\"error_user_title\":\"action is blocked\",\"fbtrace_id\":\"AhwIpAjd7NSRNYfL4hkSXAW\"}}"
   },
   {
     "id": "peace-shield-reel",
