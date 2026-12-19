@@ -157,7 +157,12 @@
     "publish_at_ist": "2026-12-19T20:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/18QMd1SK8ccgiFEoUO2fdqui3YENzIkvu/view",
     "caption": "Credit card minimum due trap in India: 36%+ APR keeps the bank smiling. 💳\n\nTurn on auto-pay for the FULL statement balance and your card costs ₹0 in interest while building your CIBIL score.\n\nSend this to the friend who says 'I only paid the minimum this month.'\nComment CARD and I'll DM you the 3-step auto-pay setup check!\n\n#CreditCardTrap #CIBILScore #PersonalFinanceIndia #MoneyTips",
-    "status": "pending"
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-19T19:05:16.733636+00:00",
+    "release_tag": "sched-credit-card-trap-reel-15-a1",
+    "published_via": "direct_ig_api:18079349759590701",
+    "permalink": "https://www.instagram.com/reel/DhJCVc7oTu3/"
   },
   {
     "id": "credit-card-trap-carousel",
@@ -167,7 +172,12 @@
     "publish_at_ist": "2026-12-19T20:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1beHpz9bIpzOlQfHukvKpMjHde68Hjnrf/view,https://drive.google.com/file/d/1anOhQIDOSZAYy5JN4yR3-XCj6Tct7eI-/view,https://drive.google.com/file/d/1QVs9tJT4jz0RCWDtbV8jI-scS1S99dwJ/view,https://drive.google.com/file/d/1SLjj0aovls2PTx7se83FBuIUaXhkU4KL/view,https://drive.google.com/file/d/1KL7Ozaqt3WxLStmWLsmhnGJD-CFyaOeI/view,https://drive.google.com/file/d/1aGbjVot_M3A7EHajK5YTdYoUVXGgX_Bs/view,https://drive.google.com/file/d/1CYGSD7Ax9C50pC1uNctz91-sXbWxLT3r/view",
     "caption": "Credit Card Minimum Due vs Full Statement Balance — the real ₹ cost. 💳\n\nSwipe Kavya's side-by-side math: 36%+ APR vs ₹0 interest when you pay in full. Save this before your next billing cycle!\n\nComment CARD for the 3-step auto-pay checklist in your DMs!\n#CreditCardTips #CIBILScore #PersonalFinanceIndia #MoneyHabits",
-    "status": "pending"
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-19T19:08:57.796319+00:00",
+    "release_tag": "sched-credit-card-trap-carousel-15-a1",
+    "published_via": "make_webhook",
+    "fallback_reason": "media_publish HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think we made a mistake.\",\"error_user_title\":\"action is blocked\",\"fbtrace_id\":\"AUNqk9QyP2_bFUh0VXKPEgq\"}}"
   },
   {
     "id": "silent-app-drain-reel",
