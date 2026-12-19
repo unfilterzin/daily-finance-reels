@@ -127,7 +127,12 @@
     "publish_at_ist": "2026-12-19T12:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1fwlBKvy4WZCH0wb7Cw8Zzwsz7mss72WF/view",
     "caption": "Emergency fund & health insurance in India: one hospital bill can undo years of SIPs. 🛡️\n\nBefore chasing higher returns, lock your 3-layer Peace-of-Mind Shield: 6 months of essentials, personal health cover, and term insurance if others depend on you.\n\nSend this to someone who only relies on office health insurance.\nComment SHIELD and I'll DM you the 3-layer starter checklist!\n\n#EmergencyFund #HealthInsuranceIndia #PersonalFinanceIndia #MoneyHabits",
-    "status": "pending"
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-19T13:06:59.401949+00:00",
+    "release_tag": "sched-peace-shield-reel-13-a1",
+    "published_via": "direct_ig_api:18658756057007877",
+    "permalink": "https://www.instagram.com/reel/DhIZWCtFQ4X/"
   },
   {
     "id": "peace-shield-carousel",
@@ -137,7 +142,12 @@
     "publish_at_ist": "2026-12-19T12:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1G9XetMU5zLqKYbNPCeJ54vgq0xeygO6n/view,https://drive.google.com/file/d/1Grb4Ivou9TrpJ_IuDj7kuBBQL-j9FTe0/view,https://drive.google.com/file/d/1hbcxbvLpvEWrTwGcpvht3h9fomi4NnGS/view,https://drive.google.com/file/d/1svSsuA8iI1oPHZaGka7nGHGKD6hFF2Sm/view,https://drive.google.com/file/d/1DHkLw6fX_K2nhs3SdRqxaCWRfWTmnxRT/view,https://drive.google.com/file/d/1YxTMtF3bmmJcl4yLfwF0oUo0y96cHZsG/view,https://drive.google.com/file/d/15k8kiDpjb8jWfFC84YhNGRn_cHc7o6qF/view",
     "caption": "How to build your Peace-of-Mind Shield in your 20s (India checklist). 🛡️\n\nSwipe Rhea's 3-layer protection plan before you chase higher equity returns. Save this post and audit your cover this weekend.\n\nComment SHIELD for the quick 3-layer checklist in your DMs!\n#EmergencyFund #FinancialProtection #PersonalFinanceIndia #SmartMoneyTips",
-    "status": "pending"
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-19T13:10:44.919565+00:00",
+    "release_tag": "sched-peace-shield-carousel-13-a1",
+    "published_via": "make_webhook",
+    "fallback_reason": "media_publish HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think we made a mistake.\",\"error_user_title\":\"action is blocked\",\"fbtrace_id\":\"AtjBzlHUAvOra3yrOD8sz7j\"}}"
   },
   {
     "id": "credit-card-trap-reel",
