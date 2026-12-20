@@ -202,7 +202,9 @@
     "publish_at_ist": "2026-12-20T20:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1XHJ6KN70PwvM4xjwGWLAz8UPNrCc-Fpg/view,https://drive.google.com/file/d/1i_AAGim07JwtpPSp9TslYw9sF3zo_bJc/view,https://drive.google.com/file/d/13N03XQ2RIFq6aqQqrBU8_wQ2zrY7Rl01/view,https://drive.google.com/file/d/1zl0ubtgMMmVa3ndD4xySOkrhImwbYCFX/view,https://drive.google.com/file/d/1_Jx_GFGs7H8bVP7rhvhW7JCvygBtjHK8/view,https://drive.google.com/file/d/1BmgihrIy2DH3hKmWNcOW72knZ4o9Llv9/view,https://drive.google.com/file/d/1jM9IKjFMcgmW1W86ZYiUH5LxFxvxXD3y/view",
     "caption": "How ₹200 a day quietly becomes ₹73,000 a year — Diya's leak-fix routine. 📱\n\nSwipe through the most common Indian app & subscription drains and how to plug them in 10 minutes. Save this for your Sunday money reset!\n\nComment LEAK for the 5-minute UPI auto-pay audit in your DMs!\n#MoneyLeaks #BudgetingTips #PersonalFinanceIndia #MoneyHabits",
-    "status": "pending"
+    "status": "pending",
+    "attempts": 1,
+    "last_error": "Paused on IG action_blocked/rate_limit (2207051): media_publish HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think we made a mistake.\",\"error_user_title\":\"action is blocked\",\"fbtrace_id\":\"AktPdFBBiiNtxVhDCmLa12y\"}}"
   },
   {
     "id": "rent-vs-buy-reel",
