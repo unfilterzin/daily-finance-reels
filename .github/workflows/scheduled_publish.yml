@@ -191,6 +191,7 @@ jobs:
                       subprocess.run(["gh", "release", "create", tag, *uploaded, "--title", f"Scheduled {pid}", "--notes", "@finminlove"], check=True)
 
                   route_used, ig_err, permalink = None, None, None
+                  action_blocked = False
                   for ig_try in (1, 2):
                       try:
                           ig_id, permalink = publish_ig_direct(fmt, final_urls, caption)
@@ -199,9 +200,16 @@ jobs:
                       except Exception as e:
                           ig_err = str(e)
                           print(f"[primary] Direct IG API try {ig_try}/2 failed for {pid}: {ig_err}")
+                          if "2207051" in ig_err or "action is blocked" in ig_err.lower() or "request limit reached" in ig_err.lower():
+                              action_blocked = True
+                              print(f"[primary] Meta cooldown/block detected (2207051) — stopping retries & skipping Make.com to avoid duplicates.")
+                              break
                           if ig_try == 1:
                               print("[primary] Cooling down 60s before retrying direct IG API...")
                               time.sleep(60)
+
+                  if action_blocked:
+                      raise RuntimeError(f"Paused on IG action_blocked/rate_limit (2207051): {ig_err}")
 
                   if route_used is None and webhook_url:
                       resp = requests.post(webhook_url, json={"format": fmt, "urls": final_urls, "caption": caption}, timeout=30)
