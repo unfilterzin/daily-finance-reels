@@ -214,7 +214,12 @@
     "publish_at_ist": "2026-12-21T12:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/1wVw6IEL_XieLFnkS_VgNFFeVBefQAC4J/view",
     "caption": "Rent vs buy a house in India: renting isn't 'wasting money' — a heavy EMI is. 🏡\n\nBefore buying your first home, check Tara's 3 green flags: EMI ≤ 35% of take-home, 20% down payment ready, and a 6-month buffer left untouched.\n\nSend this to a friend feeling pressured to buy a flat right now.\nComment RENT and I'll DM you the 3-green-flag home checklist!\n\n#RentVsBuy #HomeLoanIndia #PersonalFinanceIndia #SmartMoneyTips",
-    "status": "pending"
+    "status": "published",
+    "attempts": 1,
+    "published_at_utc": "2026-12-21T16:48:34.647235+00:00",
+    "release_tag": "sched-rent-vs-buy-reel-21-a1",
+    "published_via": "direct_ig_api:18363310804171497",
+    "permalink": "https://www.instagram.com/reel/DhN8SMrBJmI/"
   },
   {
     "id": "rent-vs-buy-carousel",
@@ -224,7 +229,9 @@
     "publish_at_ist": "2026-12-21T20:30:00+05:30",
     "media_urls": "https://drive.google.com/file/d/195XMLUaUtav9td3AWkzsaQNUD4kxNmZX/view,https://drive.google.com/file/d/1byR5RexH2k8v3EMBAIC4FOzk0tKDezvT/view,https://drive.google.com/file/d/1XgMUDks-CWXKt9Mbe6FHXTNFRuH-lstL/view,https://drive.google.com/file/d/1oF4RX2F2j4kR_qcRv0tGfqTVkj-JIdwG/view,https://drive.google.com/file/d/12DPaz2ffaU2ipMlpbCSN666kUQvL5QVR/view,https://drive.google.com/file/d/1-s5bQhz5C28sc3sqgqAnBbgOV-BQu-Zy/view,https://drive.google.com/file/d/1kQyrm71_fBSraNWoKcvHhnrgGVW0sV2N/view",
     "caption": "Rent vs Buy in India: 3 green flags before you sign a home loan EMI. 🏡\n\nSwipe Tara's practical checklist — EMI ≤ 35%, 20% down, and a 6-month buffer. Save this before visiting your next sample flat!\n\nComment RENT for the 3-green-flag checklist in your DMs!\n#RentVsBuy #HomeBuyingIndia #PersonalFinanceIndia #MoneyTips",
-    "status": "pending"
+    "status": "pending",
+    "attempts": 1,
+    "last_error": "Paused on IG action_blocked/rate_limit (2207051): media_publish HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think we made a mistake.\",\"error_user_title\":\"action is blocked\",\"fbtrace_id\":\"AwaM2I3OiRts5j1Pui7o8ny\"}}"
   },
   {
     "id": "payday-ep6-reel",
