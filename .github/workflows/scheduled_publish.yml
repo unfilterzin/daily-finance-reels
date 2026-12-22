@@ -152,6 +152,9 @@ jobs:
 
               pid = post.get("id", f"post-{idx_post}")
               fmt = post["format"]
+              if fmt == "carousel":
+                  print(f"[primary] Skipping carousel {pid} (carousel publishing disabled)")
+                  continue
               raw_urls = [u.strip() for u in post["media_urls"].split(",") if u.strip()]
               caption = post["caption"]
               tag = f"sched-{pid}-{run_num}-a{attempts + 1}"
