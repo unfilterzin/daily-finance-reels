@@ -1,0 +1,131 @@
+name: Fetch Instagram Insights
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # Daily at 8:30 AM IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Fetch @finminlove profile & Reel insights
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          python3 - << 'EOF'
+          import json, os, datetime, requests
+
+          ig_user_id = os.environ.get("IG_USER_ID", "").strip()
+          ig_token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+          if not ig_user_id or not ig_token:
+              raise RuntimeError("Missing IG_USER_ID or IG_ACCESS_TOKEN secret")
+
+          base = f"https://graph.facebook.com/v21.0/{ig_user_id}"
+
+          def api_get(url, params):
+              r = requests.get(url, params=params, timeout=30)
+              try:
+                  return r.status_code, r.json()
+              except Exception:
+                  return r.status_code, {"raw": r.text[:300]}
+
+          # 1. Profile summary
+          p_code, profile = api_get(base, {
+              "fields": "username,followers_count,follows_count,media_count",
+              "access_token": ig_token,
+          })
+
+          # 2. Recent media (up to 30)
+          m_code, media_resp = api_get(f"{base}/media", {
+              "fields": "id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count",
+              "limit": 30,
+              "access_token": ig_token,
+          })
+
+          items = []
+          for m in media_resp.get("data", []):
+              mid = m.get("id")
+              mtype = m.get("media_product_type") or m.get("media_type")
+              metrics = {}
+              metric_sets = (
+                  [
+                      "views,reach,saved,shares,total_interactions,ig_reels_avg_watch_time,ig_reels_video_view_total_time",
+                      "reach,saved,shares,total_interactions,ig_reels_avg_watch_time",
+                      "reach,saved,shares",
+                  ]
+                  if mtype == "REELS"
+                  else ["reach,saved,shares,total_interactions", "reach,saved"]
+              )
+              insight_error = None
+              for ms in metric_sets:
+                  i_code, i_resp = api_get(f"https://graph.facebook.com/v21.0/{mid}/insights", {
+                      "metric": ms,
+                      "access_token": ig_token,
+                  })
+                  if i_code == 200 and "data" in i_resp:
+                      for entry in i_resp["data"]:
+                          vals = entry.get("values") or []
+                          if vals:
+                              metrics[entry["name"]] = vals[0].get("value")
+                      insight_error = None
+                      break
+                  else:
+                      insight_error = i_resp.get("error", {}).get("message") or str(i_resp)
+
+              caption_first_line = (m.get("caption") or "").splitlines()[0][:120] if m.get("caption") else ""
+              item = {
+                  "id": mid,
+                  "type": mtype,
+                  "timestamp": m.get("timestamp"),
+                  "permalink": m.get("permalink"),
+                  "hook": caption_first_line,
+                  "likes": m.get("like_count"),
+                  "comments": m.get("comments_count"),
+                  "metrics": metrics,
+              }
+              if insight_error and not metrics:
+                  item["insight_error"] = insight_error
+              items.append(item)
+
+          report = {
+              "fetched_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "profile_status": p_code,
+              "profile": profile,
+              "media_count_fetched": len(items),
+              "media": items,
+          }
+
+          with open("insights_report.json", "w", encoding="utf-8") as f:
+              json.dump(report, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+
+          print(f"Saved insights_report.json with {len(items)} items. Followers:", profile.get("followers_count"))
+          EOF
+
+      - name: Commit insights_report.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add insights_report.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update Instagram insights_report.json"
+            git push
+          fi
