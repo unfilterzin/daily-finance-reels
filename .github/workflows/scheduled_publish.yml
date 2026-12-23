@@ -2,10 +2,10 @@ name: Scheduled Publish Queue (@finminlove)
 
 on:
   schedule:
-    # Targeted off-peak minutes around 12:30 PM IST (07:00 UTC) & 8:30 PM IST (15:00 UTC)
-    # Avoids GitHub's heavily congested :00 minute and covers both peak slots reliably
-    - cron: '3,18,33,48 7,15 * * *'
-    - cron: '13 8,16 * * *'
+    # Wide off-peak cron net for 8:30 PM IST (15:00 UTC) + evening & daytime catch-up
+    # Prevents silently dropped free-tier GitHub cron runs
+    - cron: '7,22,37,52 14-17 * * *'
+    - cron: '19,49 7-10 * * *'
   workflow_dispatch:
 
 permissions:
