@@ -2,10 +2,9 @@ name: Backup Publish Watchdog (@finminlove)
 
 on:
   schedule:
-    # Targeted off-peak minutes around 12:30 PM IST (07:00 UTC) & 8:30 PM IST (15:00 UTC)
-    # Avoids GitHub's heavily congested :00 minute and covers both peak slots reliably
-    - cron: '11,41 7,15 * * *'
-    - cron: '26 8,16 * * *'
+    # Wide off-peak backup watchdog (evening + overnight + morning/afternoon safety sweeps)
+    - cron: '14,44 14-20 * * *'
+    - cron: '29 3,8,11 * * *'
   workflow_dispatch:
 
 permissions:
