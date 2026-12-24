@@ -1,15 +1,26 @@
 {
-  "fetched_at_utc": "2026-12-23T13:55:39.312779+00:00",
+  "fetched_at_utc": "2026-12-24T09:38:05.679269+00:00",
   "profile_status": 200,
   "profile": {
     "id": "17841430057224132",
     "followers_count": 1,
     "follows_count": 1,
-    "media_count": 32,
+    "media_count": 20,
     "username": "finminlove"
   },
-  "media_count_fetched": 30,
+  "media_count_fetched": 20,
   "media": [
+    {
+      "id": "18145977193546477",
+      "type": "REELS",
+      "timestamp": "2026-12-23T14:48:22+0000",
+      "permalink": "https://www.instagram.com/reel/DhS4KkUJG2I/",
+      "hook": "Old vs New Tax Regime in India: losing ₹45,000 in extra tax? 🚨",
+      "likes": 0,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
     {
       "id": "18096204053242566",
       "type": "REELS",
@@ -44,28 +55,6 @@
       "insight_error": "(#10) Application does not have permission for this action"
     },
     {
-      "id": "18134840398885378",
-      "type": "FEED",
-      "timestamp": "2026-12-21T16:50:21+0000",
-      "permalink": "https://www.instagram.com/p/DhN8l2ziV20/",
-      "hook": "Rent vs Buy in India: 3 green flags before you sign a home loan EMI. 🏡",
-      "likes": 1,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
-      "id": "18041516222904888",
-      "type": "FEED",
-      "timestamp": "2026-12-20T19:16:06+0000",
-      "permalink": "https://www.instagram.com/p/DhLoebFCSnq/",
-      "hook": "How ₹200 a day quietly becomes ₹73,000 a year — Diya's leak-fix routine. 📱",
-      "likes": 1,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
       "id": "17887863774629496",
       "type": "REELS",
       "timestamp": "2026-12-20T13:11:18+0000",
@@ -77,34 +66,12 @@
       "insight_error": "(#10) Application does not have permission for this action"
     },
     {
-      "id": "17918836935564473",
-      "type": "REELS",
-      "timestamp": "2026-12-19T19:11:31+0000",
-      "permalink": "https://www.instagram.com/reel/DhJDEXihuo7/",
-      "hook": "Credit card minimum due trap in India: 36%+ APR keeps the bank smiling. 💳",
-      "likes": 0,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
       "id": "18079349759590701",
       "type": "REELS",
       "timestamp": "2026-12-19T19:05:11+0000",
       "permalink": "https://www.instagram.com/reel/DhJCVc7oTu3/",
       "hook": "Credit card minimum due trap in India: 36%+ APR keeps the bank smiling. 💳",
-      "likes": 0,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
-      "id": "18069018209528147",
-      "type": "FEED",
-      "timestamp": "2026-12-19T13:14:27+0000",
-      "permalink": "https://www.instagram.com/p/DhIaSIYkYY2/",
-      "hook": "How to build your Peace-of-Mind Shield in your 20s (India checklist). 🛡️",
-      "likes": 0,
+      "likes": 1,
       "comments": 0,
       "metrics": {},
       "insight_error": "(#10) Application does not have permission for this action"
@@ -121,34 +88,12 @@
       "insight_error": "(#10) Application does not have permission for this action"
     },
     {
-      "id": "18089778317333711",
-      "type": "REELS",
-      "timestamp": "2026-12-18T19:46:40+0000",
-      "permalink": "https://www.instagram.com/reel/DhGiVoWy-8B/",
-      "hook": "No-Cost EMI hidden charges in India: that 'free' checkout isn't free! 🔥",
-      "likes": 2,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
       "id": "18033887276697126",
       "type": "REELS",
       "timestamp": "2026-12-18T19:40:30+0000",
       "permalink": "https://www.instagram.com/reel/DhGhngxhrsv/",
       "hook": "No-Cost EMI hidden charges in India: that 'free' checkout isn't free! 🔥",
       "likes": 2,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
-      "id": "18097741226208970",
-      "type": "FEED",
-      "timestamp": "2026-12-18T08:40:23+0000",
-      "permalink": "https://www.instagram.com/p/DhFWH2VGpW5/",
-      "hook": "Digital Gold vs Gold ETF in India — check the hidden 6% gap before you buy! 🪙",
-      "likes": 1,
       "comments": 0,
       "metrics": {},
       "insight_error": "(#10) Application does not have permission for this action"
@@ -165,33 +110,11 @@
       "insight_error": "(#10) Application does not have permission for this action"
     },
     {
-      "id": "17922139674515626",
-      "type": "FEED",
-      "timestamp": "2026-12-17T16:48:09+0000",
-      "permalink": "https://www.instagram.com/p/DhDpJmJnvcS/",
-      "hook": "PPF vs ELSS vs NPS: which tax-saving investment actually fits your 20s? 🧾",
-      "likes": 2,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
       "id": "18354915676249921",
       "type": "REELS",
       "timestamp": "2026-12-17T16:46:48+0000",
       "permalink": "https://www.instagram.com/reel/DhDo5WOhGNK/",
       "hook": "PPF vs ELSS vs NPS in India — stop picking the wrong 80C tax saver! ⚡",
-      "likes": 2,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
-      "id": "17984505192160461",
-      "type": "FEED",
-      "timestamp": "2026-12-17T16:45:20+0000",
-      "permalink": "https://www.instagram.com/p/DhDo1DGHl7G/",
-      "hook": "Swipe through Ananya's ₹10K/Month Quiet Wealth Formula—and how a 10% step-up accelerates your ₹1 Crore goal. 🌱✨",
       "likes": 2,
       "comments": 0,
       "metrics": {},
@@ -220,17 +143,6 @@
       "insight_error": "(#10) Application does not have permission for this action"
     },
     {
-      "id": "18101956907161792",
-      "type": "FEED",
-      "timestamp": "2026-12-13T07:49:13+0000",
-      "permalink": "https://www.instagram.com/p/Dg4YSuDGBgb/",
-      "hook": "Got a 20% salary hike, yet your bank balance looks the same 3 months later? Use the 50/50 Raise Rule: auto-SIP half on D",
-      "likes": 1,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
       "id": "18194608213420338",
       "type": "REELS",
       "timestamp": "2026-12-12T17:33:32+0000",
@@ -242,33 +154,11 @@
       "insight_error": "(#10) Application does not have permission for this action"
     },
     {
-      "id": "17894674776623724",
-      "type": "FEED",
-      "timestamp": "2026-12-12T17:20:37+0000",
-      "permalink": "https://www.instagram.com/p/Dg205xmlNxH/",
-      "hook": "Using a credit card in your 20s? Don’t fall for the 5% minimum-due trap (~42% APR). Follow these 3 rules (<30% Limit, 10",
-      "likes": 0,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
       "id": "17960208120323254",
       "type": "REELS",
       "timestamp": "2026-12-11T08:20:06+0000",
       "permalink": "https://www.instagram.com/reel/DgzSLGoJfrB/",
       "hook": "Using a credit card in your 20s? Don’t fall for the 5% minimum-due trap (~42% APR). Follow these 3 rules (<30% Limit, 10",
-      "likes": 2,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
-      "id": "18119073875163367",
-      "type": "FEED",
-      "timestamp": "2026-12-10T16:45:46+0000",
-      "permalink": "https://www.instagram.com/p/DgxnUHTFyBG/",
-      "hook": "Got your first ₹5,000/month to invest? Don’t leave it losing value in a 3% savings account. Here’s the simple 3-bucket s",
       "likes": 2,
       "comments": 0,
       "metrics": {},
@@ -297,28 +187,6 @@
       "insight_error": "(#10) Application does not have permission for this action"
     },
     {
-      "id": "18116817508881824",
-      "type": "FEED",
-      "timestamp": "2026-12-10T03:36:42+0000",
-      "permalink": "https://www.instagram.com/p/DgwNAvCkV1y/",
-      "hook": "Day 20: ₹412 left in the account and 10 days to salary day? Don’t break your SIP and don’t touch that credit card. Here’",
-      "likes": 1,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
-      "id": "18456378298134606",
-      "type": "FEED",
-      "timestamp": "2026-12-08T11:42:28+0000",
-      "permalink": "https://www.instagram.com/p/Dgr7AzHjj4N/",
-      "hook": "Okay, real talk. Salary credited—and by Day 20 only ₹412 left? Swipe through the exact 10-minute payday system for ages ",
-      "likes": 1,
-      "comments": 0,
-      "metrics": {},
-      "insight_error": "(#10) Application does not have permission for this action"
-    },
-    {
       "id": "17933597490434200",
       "type": "REELS",
       "timestamp": "2026-12-07T17:13:12+0000",
@@ -335,6 +203,28 @@
       "timestamp": "2026-12-03T14:55:47+0000",
       "permalink": "https://www.instagram.com/reel/DgfZDyHT0U0/",
       "hook": "Age 10–15: The 3-Jar Magic for Pocket Money 🌱💛",
+      "likes": 1,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
+    {
+      "id": "17958881079323831",
+      "type": "FEED",
+      "timestamp": "2026-12-02T12:08:47+0000",
+      "permalink": "https://www.instagram.com/p/DgchRf5H0yA/",
+      "hook": "A refund message asks you to scan a QR code and enter your PIN. Would you spot the red flag? 🔍",
+      "likes": 1,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
+    {
+      "id": "18202198399386718",
+      "type": "FEED",
+      "timestamp": "2026-12-02T04:24:59+0000",
+      "permalink": "https://www.instagram.com/p/DgbsMg_pkUH/",
+      "hook": "Who earned the extra ₹1? 🔍 A money mystery for ages 10–15 and anyone who likes a puzzle. Make your guess before swiping ",
       "likes": 1,
       "comments": 0,
       "metrics": {},
