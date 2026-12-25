@@ -1,15 +1,37 @@
 {
-  "fetched_at_utc": "2026-12-24T09:38:05.679269+00:00",
+  "fetched_at_utc": "2026-12-25T09:41:31.150907+00:00",
   "profile_status": 200,
   "profile": {
     "id": "17841430057224132",
     "followers_count": 1,
     "follows_count": 1,
-    "media_count": 20,
+    "media_count": 22,
     "username": "finminlove"
   },
-  "media_count_fetched": 20,
+  "media_count_fetched": 22,
   "media": [
+    {
+      "id": "18229212337339365",
+      "type": "REELS",
+      "timestamp": "2026-12-24T17:53:10+0000",
+      "permalink": "https://www.instagram.com/reel/DhVyIJ1pC1g/",
+      "hook": "Section 80C tax-saving traps in India: locking ₹1.5L for 15 years in March panic? 🚨",
+      "likes": 2,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
+    {
+      "id": "18494347117112077",
+      "type": "REELS",
+      "timestamp": "2026-12-24T10:46:41+0000",
+      "permalink": "https://www.instagram.com/reel/DhVBSBWhRrC/",
+      "hook": "Salary appraisal or ₹1 Lakh bonus gone in 10 days? Use the 50/30/20 split! ✨",
+      "likes": 0,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
     {
       "id": "18145977193546477",
       "type": "REELS",
