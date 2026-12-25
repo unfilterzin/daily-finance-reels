@@ -364,9 +364,14 @@
     "format": "reel",
     "publish_at_utc": "2026-12-25T07:00:00Z",
     "caption": "₹60,000 salary in India — only ₹1,840 left by the 18th? Here’s where it leaked. 💸\n\n• Fixed essentials (rent, Wi-Fi, utilities, groceries): ~₹36,000 (60%)\n• Silent micro-leaks (delivery apps, late cabs, forgotten apps): ~₹22,160\n\nSave this before next payday — and comment RENT if housing eats over 35% of your pay!\n\nDay 1/5 — follow @finminlove so you don't miss Day 2 tomorrow.\n#60KSalary #BudgetingIndia #PersonalFinanceIndia #MoneyHabits",
-    "status": "pending",
+    "status": "published",
     "publish_at_ist": "2026-12-25T12:30:00+05:30",
-    "media_urls": "https://drive.google.com/file/d/15GVYT9VTof-HIK-ZeEKYzsieJRrWCfCY/view"
+    "media_urls": "https://drive.google.com/file/d/15GVYT9VTof-HIK-ZeEKYzsieJRrWCfCY/view",
+    "attempts": 1,
+    "published_at_utc": "2026-12-25T10:56:12.663333+00:00",
+    "release_tag": "sched-s60-day1-leak-pov-reel-30-a1",
+    "published_via": "direct_ig_api:18104268260458850",
+    "permalink": "https://www.instagram.com/reel/DhXnJYIuW8E/"
   },
   {
     "id": "s60-day2-cut-zero-fun-reel",
