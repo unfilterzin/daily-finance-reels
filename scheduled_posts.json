@@ -379,9 +379,14 @@
     "format": "reel",
     "publish_at_utc": "2026-12-25T15:00:00Z",
     "caption": "She cut ₹0 of fun on a ₹60K salary — yet freed ₹6,400/month in 10 minutes! ✨\n\n• 3 unused subscriptions cancelled: +₹1,800/mo\n• 4 weekday delivery swaps to home meals: +₹3,000/mo\n• Off-peak cabs (weekends untouched): +₹1,600/mo\n\nSave this 10-minute reset — and comment CUT or KEEP below!\n\nDay 2/5 — follow @finminlove for Day 3 tomorrow: the ₹22K debt rule.\n#MoneySavingTips #60KSalary #PersonalFinanceIndia #FrugalLivingIndia",
-    "status": "pending",
+    "status": "published",
     "publish_at_ist": "2026-12-25T20:30:00+05:30",
-    "media_urls": "https://drive.google.com/file/d/1haNksZr_0GdmK1LOL9LnjtdwE82hkeUZ/view"
+    "media_urls": "https://drive.google.com/file/d/1haNksZr_0GdmK1LOL9LnjtdwE82hkeUZ/view",
+    "attempts": 1,
+    "published_at_utc": "2026-12-25T17:56:14.465888+00:00",
+    "release_tag": "sched-s60-day2-cut-zero-fun-reel-31-a1",
+    "published_via": "direct_ig_api:17962633764335292",
+    "permalink": "https://www.instagram.com/reel/DhYW9yJnGwX/"
   },
   {
     "id": "s60-day3-sip-order-reel",
