@@ -409,9 +409,14 @@
     "format": "reel",
     "publish_at_utc": "2026-12-26T15:00:00Z",
     "caption": "One bank account keeps you broke — split your ₹60K salary into 3 jars on Day 1! 🪣\n\n• Bucket 1 (60% / ₹36K): Bills account (rent, Wi-Fi, groceries)\n• Bucket 2 (20% / ₹12K): Future fund (buffer or SIP auto-debit)\n• Bucket 3 (20% / ₹12K): Guilt-free UPI fun wallet\n\nSave this payday blueprint — comment 3 if you'll try it next month!\n\nDay 4/5 — follow @finminlove for tomorrow's 12-month reveal!\n#PaydayRoutine #SalaryBudget #PersonalFinanceIndia #60KSalary",
-    "status": "pending",
+    "status": "published",
     "publish_at_ist": "2026-12-26T20:30:00+05:30",
-    "media_urls": "https://drive.google.com/file/d/1eVqrjJT1BG3HIy41cgShIhCfxttnWbkH/view"
+    "media_urls": "https://drive.google.com/file/d/1eVqrjJT1BG3HIy41cgShIhCfxttnWbkH/view",
+    "attempts": 1,
+    "published_at_utc": "2026-12-26T16:57:38.450902+00:00",
+    "release_tag": "sched-s60-day4-three-buckets-reel-35-a1",
+    "published_via": "direct_ig_api:18664147963001687",
+    "permalink": "https://www.instagram.com/reel/Dha1TFqvlNF/"
   },
   {
     "id": "s60-day5-payoff-reveal-reel",
