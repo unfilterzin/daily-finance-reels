@@ -1,15 +1,48 @@
 {
-  "fetched_at_utc": "2026-12-25T09:41:31.150907+00:00",
+  "fetched_at_utc": "2026-12-26T09:15:24.548701+00:00",
   "profile_status": 200,
   "profile": {
     "id": "17841430057224132",
     "followers_count": 1,
     "follows_count": 1,
-    "media_count": 22,
+    "media_count": 25,
     "username": "finminlove"
   },
-  "media_count_fetched": 22,
+  "media_count_fetched": 25,
   "media": [
+    {
+      "id": "18083194478436266",
+      "type": "REELS",
+      "timestamp": "2026-12-26T08:29:25+0000",
+      "permalink": "https://www.instagram.com/reel/DhZ7LdZhufL/",
+      "hook": "Stop forcing a ₹15,000 SIP on a ₹60K salary in India — do this order first. 🔥",
+      "likes": 1,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
+    {
+      "id": "17962633764335292",
+      "type": "REELS",
+      "timestamp": "2026-12-25T17:56:07+0000",
+      "permalink": "https://www.instagram.com/reel/DhYW9yJnGwX/",
+      "hook": "She cut ₹0 of fun on a ₹60K salary — yet freed ₹6,400/month in 10 minutes! ✨",
+      "likes": 2,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
+    {
+      "id": "18104268260458850",
+      "type": "REELS",
+      "timestamp": "2026-12-25T10:56:05+0000",
+      "permalink": "https://www.instagram.com/reel/DhXnJYIuW8E/",
+      "hook": "₹60,000 salary in India — only ₹1,840 left by the 18th? Here’s where it leaked. 💸",
+      "likes": 2,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
     {
       "id": "18229212337339365",
       "type": "REELS",
@@ -27,7 +60,7 @@
       "timestamp": "2026-12-24T10:46:41+0000",
       "permalink": "https://www.instagram.com/reel/DhVBSBWhRrC/",
       "hook": "Salary appraisal or ₹1 Lakh bonus gone in 10 days? Use the 50/30/20 split! ✨",
-      "likes": 0,
+      "likes": 1,
       "comments": 0,
       "metrics": {},
       "insight_error": "(#10) Application does not have permission for this action"
@@ -104,7 +137,7 @@
       "timestamp": "2026-12-19T13:12:41+0000",
       "permalink": "https://www.instagram.com/reel/DhIaBfAqVvN/",
       "hook": "Emergency fund & health insurance in India: one hospital bill can undo years of SIPs. 🛡️",
-      "likes": 0,
+      "likes": 1,
       "comments": 0,
       "metrics": {},
       "insight_error": "(#10) Application does not have permission for this action"
