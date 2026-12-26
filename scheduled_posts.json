@@ -394,9 +394,14 @@
     "format": "reel",
     "publish_at_utc": "2026-12-26T07:00:00Z",
     "caption": "Stop forcing a ₹15,000 SIP on a ₹60K salary in India — do this order first. 🔥\n\n• Forced SIPs + zero cash = 36% credit card debt when surprises hit\n• Right order: 1) Build ₹1L cash buffer → 2) Kill high-APR debt → 3) Start steady SIPs\n\nAgree or disagree? Comment SIP or CASH below!\n\nDay 3/5 — follow @finminlove for Day 4 tomorrow: the 3-account setup.\n#SIPIndia #EmergencyFundIndia #PersonalFinanceIndia #60KSalary",
-    "status": "pending",
+    "status": "published",
     "publish_at_ist": "2026-12-26T12:30:00+05:30",
-    "media_urls": "https://drive.google.com/file/d/1GEdrWss_Q0z2m1PLtFpT1Yt4TjNuoArJ/view"
+    "media_urls": "https://drive.google.com/file/d/1GEdrWss_Q0z2m1PLtFpT1Yt4TjNuoArJ/view",
+    "attempts": 1,
+    "published_at_utc": "2026-12-26T08:29:31.463395+00:00",
+    "release_tag": "sched-s60-day3-sip-order-reel-34-a1",
+    "published_via": "direct_ig_api:18083194478436266",
+    "permalink": "https://www.instagram.com/reel/DhZ7LdZhufL/"
   },
   {
     "id": "s60-day4-three-buckets-reel",
