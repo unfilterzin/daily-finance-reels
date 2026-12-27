@@ -1,22 +1,33 @@
 {
-  "fetched_at_utc": "2026-12-26T09:15:24.548701+00:00",
+  "fetched_at_utc": "2026-12-27T09:39:05.778403+00:00",
   "profile_status": 200,
   "profile": {
     "id": "17841430057224132",
     "followers_count": 1,
     "follows_count": 1,
-    "media_count": 25,
+    "media_count": 26,
     "username": "finminlove"
   },
-  "media_count_fetched": 25,
+  "media_count_fetched": 26,
   "media": [
+    {
+      "id": "18664147963001687",
+      "type": "REELS",
+      "timestamp": "2026-12-26T16:57:32+0000",
+      "permalink": "https://www.instagram.com/reel/Dha1TFqvlNF/",
+      "hook": "One bank account keeps you broke — split your ₹60K salary into 3 jars on Day 1! 🪣",
+      "likes": 1,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
     {
       "id": "18083194478436266",
       "type": "REELS",
       "timestamp": "2026-12-26T08:29:25+0000",
       "permalink": "https://www.instagram.com/reel/DhZ7LdZhufL/",
       "hook": "Stop forcing a ₹15,000 SIP on a ₹60K salary in India — do this order first. 🔥",
-      "likes": 1,
+      "likes": 2,
       "comments": 0,
       "metrics": {},
       "insight_error": "(#10) Application does not have permission for this action"
