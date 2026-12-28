@@ -12,7 +12,8 @@
     "published_at_utc": "2026-12-17T16:43:46.403336+00:00",
     "release_tag": "sched-quiet-wealth-sip-reel-4-a1",
     "published_via": "direct_ig_api:18125092679585749",
-    "permalink": "https://www.instagram.com/reel/DhDok3nQwH9/"
+    "permalink": "https://www.instagram.com/reel/DhDok3nQwH9/",
+    "verified_on_ig": true
   },
   {
     "id": "quiet-wealth-sip-carousel",
@@ -27,7 +28,9 @@
     "published_at_utc": "2026-12-17T16:45:23.484761+00:00",
     "release_tag": "sched-quiet-wealth-sip-carousel-4-a1",
     "published_via": "make_webhook",
-    "fallback_reason": "403 Client Error: Forbidden for url: https://graph.facebook.com/v21.0/17841430057224132/media_publish"
+    "fallback_reason": "403 Client Error: Forbidden for url: https://graph.facebook.com/v21.0/17841430057224132/media_publish",
+    "verified_on_ig": false,
+    "audit_note": "Not present as separate /p/ post on live @finminlove feed (checked Dec 28, 2026)"
   },
   {
     "id": "smart-money-p1-ppf-elss-nps-reel",
@@ -42,7 +45,8 @@
     "published_at_utc": "2026-12-17T16:46:54.649321+00:00",
     "release_tag": "sched-smart-money-p1-ppf-elss-nps-reel-4-a1",
     "published_via": "direct_ig_api:18354915676249921",
-    "permalink": "https://www.instagram.com/reel/DhDo5WOhGNK/"
+    "permalink": "https://www.instagram.com/reel/DhDo5WOhGNK/",
+    "verified_on_ig": true
   },
   {
     "id": "smart-money-p1-ppf-elss-nps-carousel",
@@ -57,7 +61,9 @@
     "published_at_utc": "2026-12-17T16:48:12.639610+00:00",
     "release_tag": "sched-smart-money-p1-ppf-elss-nps-carousel-4-a1",
     "published_via": "make_webhook",
-    "fallback_reason": "403 Client Error: Forbidden for url: https://graph.facebook.com/v21.0/17841430057224132/media_publish"
+    "fallback_reason": "403 Client Error: Forbidden for url: https://graph.facebook.com/v21.0/17841430057224132/media_publish",
+    "verified_on_ig": false,
+    "audit_note": "Not present as separate /p/ post on live @finminlove feed (checked Dec 28, 2026)"
   },
   {
     "id": "smart-money-p2-digital-gold-reel",
@@ -72,7 +78,8 @@
     "published_at_utc": "2026-12-18T08:39:08.129461+00:00",
     "release_tag": "sched-smart-money-p2-digital-gold-reel-9-a1",
     "published_via": "direct_ig_api:17963532828317589",
-    "permalink": "https://www.instagram.com/reel/DhFV6rwOZAj/"
+    "permalink": "https://www.instagram.com/reel/DhFV6rwOZAj/",
+    "verified_on_ig": true
   },
   {
     "id": "smart-money-p2-digital-gold-carousel",
@@ -87,7 +94,9 @@
     "published_at_utc": "2026-12-18T08:40:25.781564+00:00",
     "release_tag": "sched-smart-money-p2-digital-gold-carousel-9-a1",
     "published_via": "make_webhook",
-    "fallback_reason": "403 Client Error: Forbidden for url: https://graph.facebook.com/v21.0/17841430057224132/media_publish"
+    "fallback_reason": "403 Client Error: Forbidden for url: https://graph.facebook.com/v21.0/17841430057224132/media_publish",
+    "verified_on_ig": false,
+    "audit_note": "Not present as separate /p/ post on live @finminlove feed (checked Dec 28, 2026)"
   },
   {
     "id": "smart-money-p3-nocost-emi-reel",
@@ -102,7 +111,8 @@
     "published_at_utc": "2026-12-18T19:40:37.386317+00:00",
     "release_tag": "sched-smart-money-p3-nocost-emi-reel-11-a1",
     "published_via": "direct_ig_api:18033887276697126",
-    "permalink": "https://www.instagram.com/reel/DhGhngxhrsv/"
+    "permalink": "https://www.instagram.com/reel/DhGhngxhrsv/",
+    "verified_on_ig": true
   },
   {
     "id": "smart-money-p3-nocost-emi-carousel",
@@ -117,7 +127,9 @@
     "published_at_utc": "2026-12-18T19:45:03.186405+00:00",
     "release_tag": "sched-smart-money-p3-nocost-emi-carousel-11-a1",
     "published_via": "make_webhook",
-    "fallback_reason": "media_publish HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think we made a mistake.\",\"error_user_title\":\"action is blocked\",\"fbtrace_id\":\"AhwIpAjd7NSRNYfL4hkSXAW\"}}"
+    "fallback_reason": "media_publish HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think we made a mistake.\",\"error_user_title\":\"action is blocked\",\"fbtrace_id\":\"AhwIpAjd7NSRNYfL4hkSXAW\"}}",
+    "verified_on_ig": false,
+    "audit_note": "Not present as separate /p/ post on live @finminlove feed (checked Dec 28, 2026)"
   },
   {
     "id": "peace-shield-reel",
@@ -132,7 +144,8 @@
     "published_at_utc": "2026-12-19T13:06:59.401949+00:00",
     "release_tag": "sched-peace-shield-reel-13-a1",
     "published_via": "direct_ig_api:18658756057007877",
-    "permalink": "https://www.instagram.com/reel/DhIZWCtFQ4X/"
+    "permalink": "https://www.instagram.com/reel/DhIaBfAqVvN/",
+    "verified_on_ig": true
   },
   {
     "id": "peace-shield-carousel",
@@ -147,7 +160,9 @@
     "published_at_utc": "2026-12-19T13:10:44.919565+00:00",
     "release_tag": "sched-peace-shield-carousel-13-a1",
     "published_via": "make_webhook",
-    "fallback_reason": "media_publish HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think we made a mistake.\",\"error_user_title\":\"action is blocked\",\"fbtrace_id\":\"AtjBzlHUAvOra3yrOD8sz7j\"}}"
+    "fallback_reason": "media_publish HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think we made a mistake.\",\"error_user_title\":\"action is blocked\",\"fbtrace_id\":\"AtjBzlHUAvOra3yrOD8sz7j\"}}",
+    "verified_on_ig": false,
+    "audit_note": "Not present as separate /p/ post on live @finminlove feed (checked Dec 28, 2026)"
   },
   {
     "id": "credit-card-trap-reel",
@@ -162,7 +177,8 @@
     "published_at_utc": "2026-12-19T19:05:16.733636+00:00",
     "release_tag": "sched-credit-card-trap-reel-15-a1",
     "published_via": "direct_ig_api:18079349759590701",
-    "permalink": "https://www.instagram.com/reel/DhJCVc7oTu3/"
+    "permalink": "https://www.instagram.com/reel/DhJCVc7oTu3/",
+    "verified_on_ig": true
   },
   {
     "id": "credit-card-trap-carousel",
@@ -177,7 +193,9 @@
     "published_at_utc": "2026-12-19T19:08:57.796319+00:00",
     "release_tag": "sched-credit-card-trap-carousel-15-a1",
     "published_via": "make_webhook",
-    "fallback_reason": "media_publish HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think we made a mistake.\",\"error_user_title\":\"action is blocked\",\"fbtrace_id\":\"AUNqk9QyP2_bFUh0VXKPEgq\"}}"
+    "fallback_reason": "media_publish HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think we made a mistake.\",\"error_user_title\":\"action is blocked\",\"fbtrace_id\":\"AUNqk9QyP2_bFUh0VXKPEgq\"}}",
+    "verified_on_ig": false,
+    "audit_note": "Not present as separate /p/ post on live @finminlove feed (checked Dec 28, 2026)"
   },
   {
     "id": "silent-app-drain-reel",
@@ -192,7 +210,8 @@
     "published_at_utc": "2026-12-20T13:11:28.301451+00:00",
     "release_tag": "sched-silent-app-drain-reel-17-a1",
     "published_via": "direct_ig_api:17887863774629496",
-    "permalink": "https://www.instagram.com/reel/DhK-qgcBd3Z/"
+    "permalink": "https://www.instagram.com/reel/DhK-qgcBd3Z/",
+    "verified_on_ig": true
   },
   {
     "id": "silent-app-drain-carousel",
@@ -219,7 +238,8 @@
     "published_at_utc": "2026-12-21T16:48:34.647235+00:00",
     "release_tag": "sched-rent-vs-buy-reel-21-a1",
     "published_via": "direct_ig_api:18363310804171497",
-    "permalink": "https://www.instagram.com/reel/DhN8SMrBJmI/"
+    "permalink": "https://www.instagram.com/reel/DhN8s1dIVZR/",
+    "verified_on_ig": true
   },
   {
     "id": "rent-vs-buy-carousel",
@@ -246,7 +266,8 @@
     "published_at_utc": "2026-12-22T09:12:31.388207+00:00",
     "release_tag": "sched-payday-ep6-reel-23-a1",
     "published_via": "direct_ig_api:18361510948270254",
-    "permalink": "https://www.instagram.com/reel/DhPs8eGh-qI/"
+    "permalink": "https://www.instagram.com/reel/DhPs8eGh-qI/",
+    "verified_on_ig": true
   },
   {
     "id": "payday-ep6-carousel",
@@ -271,7 +292,8 @@
     "published_at_utc": "2026-12-22T15:50:30.607196+00:00",
     "release_tag": "sched-payday-ep7-reel-25-a1",
     "published_via": "direct_ig_api:18096204053242566",
-    "permalink": "https://www.instagram.com/reel/DhQac81Ie47/"
+    "permalink": "https://www.instagram.com/reel/DhQac81Ie47/",
+    "verified_on_ig": true
   },
   {
     "id": "payday-ep7-carousel",
@@ -296,7 +318,8 @@
     "published_at_utc": "2026-12-23T14:48:29.170471+00:00",
     "release_tag": "sched-tax-regime-v2-reel-28-a1",
     "published_via": "direct_ig_api:18145977193546477",
-    "permalink": "https://www.instagram.com/reel/DhS4KkUJG2I/"
+    "permalink": "https://www.instagram.com/reel/DhS4KkUJG2I/",
+    "verified_on_ig": true
   },
   {
     "id": "tax-regime-v2-carousel",
@@ -321,7 +344,8 @@
     "published_at_utc": "2026-12-24T10:46:48.520664+00:00",
     "release_tag": "sched-bonus-split-v2-reel-26-a1",
     "published_via": "direct_ig_api:18494347117112077",
-    "permalink": "https://www.instagram.com/reel/DhVBSBWhRrC/"
+    "permalink": "https://www.instagram.com/reel/DhVBSBWhRrC/",
+    "verified_on_ig": true
   },
   {
     "id": "bonus-split-v2-carousel",
@@ -346,7 +370,8 @@
     "published_at_utc": "2026-12-24T17:53:15.871993+00:00",
     "release_tag": "sched-tax-80c-traps-v2-reel-27-a1",
     "published_via": "direct_ig_api:18229212337339365",
-    "permalink": "https://www.instagram.com/reel/DhVyIJ1pC1g/"
+    "permalink": "https://www.instagram.com/reel/DhVyIJ1pC1g/",
+    "verified_on_ig": true
   },
   {
     "id": "tax-80c-traps-v2-carousel",
@@ -371,7 +396,8 @@
     "published_at_utc": "2026-12-25T10:56:12.663333+00:00",
     "release_tag": "sched-s60-day1-leak-pov-reel-30-a1",
     "published_via": "direct_ig_api:18104268260458850",
-    "permalink": "https://www.instagram.com/reel/DhXnJYIuW8E/"
+    "permalink": "https://www.instagram.com/reel/DhXnJYIuW8E/",
+    "verified_on_ig": true
   },
   {
     "id": "s60-day2-cut-zero-fun-reel",
@@ -386,7 +412,8 @@
     "published_at_utc": "2026-12-25T17:56:14.465888+00:00",
     "release_tag": "sched-s60-day2-cut-zero-fun-reel-31-a1",
     "published_via": "direct_ig_api:17962633764335292",
-    "permalink": "https://www.instagram.com/reel/DhYW9yJnGwX/"
+    "permalink": "https://www.instagram.com/reel/DhYW9yJnGwX/",
+    "verified_on_ig": true
   },
   {
     "id": "s60-day3-sip-order-reel",
@@ -401,7 +428,8 @@
     "published_at_utc": "2026-12-26T08:29:31.463395+00:00",
     "release_tag": "sched-s60-day3-sip-order-reel-34-a1",
     "published_via": "direct_ig_api:18083194478436266",
-    "permalink": "https://www.instagram.com/reel/DhZ7LdZhufL/"
+    "permalink": "https://www.instagram.com/reel/DhZ7LdZhufL/",
+    "verified_on_ig": true
   },
   {
     "id": "s60-day4-three-buckets-reel",
@@ -416,7 +444,8 @@
     "published_at_utc": "2026-12-26T16:57:38.450902+00:00",
     "release_tag": "sched-s60-day4-three-buckets-reel-35-a1",
     "published_via": "direct_ig_api:18664147963001687",
-    "permalink": "https://www.instagram.com/reel/Dha1TFqvlNF/"
+    "permalink": "https://www.instagram.com/reel/Dha1TFqvlNF/",
+    "verified_on_ig": true
   },
   {
     "id": "s60-day5-payoff-reveal-reel",
@@ -431,7 +460,8 @@
     "published_at_utc": "2026-12-27T10:36:45.333905+00:00",
     "release_tag": "sched-s60-day5-payoff-reveal-reel-38-a1",
     "published_via": "direct_ig_api:18197880001407129",
-    "permalink": "https://www.instagram.com/reel/DhcugGxN6Xj/"
+    "permalink": "https://www.instagram.com/reel/DhcugGxN6Xj/",
+    "verified_on_ig": true
   },
   {
     "id": "s100-day1-lifestyle-trap-reel",
@@ -446,7 +476,8 @@
     "published_at_utc": "2026-12-27T17:28:42.073908+00:00",
     "release_tag": "sched-s100-day1-lifestyle-trap-reel-39-a1",
     "published_via": "direct_ig_api:18225887953348010",
-    "permalink": "https://www.instagram.com/reel/DhddqCxBI66/"
+    "permalink": "https://www.instagram.com/reel/DhddqCxBI66/",
+    "verified_on_ig": true
   },
   {
     "id": "s100-day2-clean-split-reel",
@@ -461,7 +492,8 @@
     "published_at_utc": "2026-12-28T13:57:56.563705+00:00",
     "release_tag": "sched-s100-day2-clean-split-reel-39-a1",
     "published_via": "direct_ig_api:18111305582007867",
-    "permalink": "https://www.instagram.com/reel/DhfqPzixpPO/"
+    "permalink": "https://www.instagram.com/reel/DhfqPzixpPO/",
+    "verified_on_ig": true
   },
   {
     "id": "s100-day3-emi-trap-reel",
