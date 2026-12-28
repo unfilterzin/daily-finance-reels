@@ -1,15 +1,26 @@
 {
-  "fetched_at_utc": "2026-12-28T10:37:39.400174+00:00",
+  "fetched_at_utc": "2026-12-28T14:17:34.018521+00:00",
   "profile_status": 200,
   "profile": {
     "id": "17841430057224132",
     "followers_count": 1,
     "follows_count": 1,
-    "media_count": 28,
+    "media_count": 29,
     "username": "finminlove"
   },
-  "media_count_fetched": 28,
+  "media_count_fetched": 29,
   "media": [
+    {
+      "id": "18111305582007867",
+      "type": "REELS",
+      "timestamp": "2026-12-28T13:57:51+0000",
+      "permalink": "https://www.instagram.com/reel/DhfqPzixpPO/",
+      "hook": "Where ₹1 Lakh/month actually goes in India — the clean 2027 split! 📊",
+      "likes": 0,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
     {
       "id": "18225887953348010",
       "type": "REELS",
