@@ -1,15 +1,37 @@
 {
-  "fetched_at_utc": "2026-12-27T09:39:05.778403+00:00",
+  "fetched_at_utc": "2026-12-28T10:37:39.400174+00:00",
   "profile_status": 200,
   "profile": {
     "id": "17841430057224132",
     "followers_count": 1,
     "follows_count": 1,
-    "media_count": 26,
+    "media_count": 28,
     "username": "finminlove"
   },
-  "media_count_fetched": 26,
+  "media_count_fetched": 28,
   "media": [
+    {
+      "id": "18225887953348010",
+      "type": "REELS",
+      "timestamp": "2026-12-27T17:28:35+0000",
+      "permalink": "https://www.instagram.com/reel/DhddqCxBI66/",
+      "hook": "Earning ₹1 Lakh/month in India and still feeling broke? It’s not your rent. 🔥",
+      "likes": 1,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
+    {
+      "id": "18197880001407129",
+      "type": "REELS",
+      "timestamp": "2026-12-27T10:36:37+0000",
+      "permalink": "https://www.instagram.com/reel/DhcugGxN6Xj/",
+      "hook": "Same ₹60K salary. Zero side hustle. 12 months later: ₹1.62 Lakh saved! 🏆",
+      "likes": 1,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
     {
       "id": "18664147963001687",
       "type": "REELS",
@@ -82,7 +104,7 @@
       "timestamp": "2026-12-23T14:48:22+0000",
       "permalink": "https://www.instagram.com/reel/DhS4KkUJG2I/",
       "hook": "Old vs New Tax Regime in India: losing ₹45,000 in extra tax? 🚨",
-      "likes": 0,
+      "likes": 1,
       "comments": 0,
       "metrics": {},
       "insight_error": "(#10) Application does not have permission for this action"
@@ -93,7 +115,7 @@
       "timestamp": "2026-12-22T15:50:25+0000",
       "permalink": "https://www.instagram.com/reel/DhQac81Ie47/",
       "hook": "How big should your emergency fund actually be in India? ₹1 Lakh isn't enough. 🛟",
-      "likes": 0,
+      "likes": 1,
       "comments": 0,
       "metrics": {},
       "insight_error": "(#10) Application does not have permission for this action"
