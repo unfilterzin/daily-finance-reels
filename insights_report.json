@@ -1,22 +1,33 @@
 {
-  "fetched_at_utc": "2026-12-28T14:17:34.018521+00:00",
+  "fetched_at_utc": "2026-12-29T10:15:25.659762+00:00",
   "profile_status": 200,
   "profile": {
     "id": "17841430057224132",
     "followers_count": 1,
     "follows_count": 1,
-    "media_count": 29,
+    "media_count": 30,
     "username": "finminlove"
   },
-  "media_count_fetched": 29,
+  "media_count_fetched": 30,
   "media": [
+    {
+      "id": "18042849398895894",
+      "type": "REELS",
+      "timestamp": "2026-12-28T17:55:43+0000",
+      "permalink": "https://www.instagram.com/reel/DhgFjyMOh05/",
+      "hook": "How one 'zero-cost' ₹1.2L gadget upgrade quietly delayed freedom by 2 years. 🚨",
+      "likes": 1,
+      "comments": 0,
+      "metrics": {},
+      "insight_error": "(#10) Application does not have permission for this action"
+    },
     {
       "id": "18111305582007867",
       "type": "REELS",
       "timestamp": "2026-12-28T13:57:51+0000",
       "permalink": "https://www.instagram.com/reel/DhfqPzixpPO/",
       "hook": "Where ₹1 Lakh/month actually goes in India — the clean 2027 split! 📊",
-      "likes": 0,
+      "likes": 1,
       "comments": 0,
       "metrics": {},
       "insight_error": "(#10) Application does not have permission for this action"
